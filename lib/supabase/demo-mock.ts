@@ -3,6 +3,12 @@
  * No se realizan llamadas reales a Supabase.
  */
 
+import {
+  IA_VIDA_DIARIA_DEMO_COURSE,
+  IA_VIDA_DIARIA_DEMO_LESSONS,
+  IA_VIDA_DIARIA_DEMO_MODULES,
+} from "@/lib/content/ia-vida-diaria";
+
 export const DEMO_USER = {
   id: "demo-user-id",
   email: "demo@demo.com",
@@ -13,19 +19,16 @@ export const DEMO_USER = {
 } as const;
 
 /** Nombre para saludo en UI (demo). */
-export const DEMO_USER_DISPLAY_NAME = "Estudiante";
+export const DEMO_USER_DISPLAY_NAME = "Maria Flores";
 
-const DEMO_COURSE = { id: "demo-course-id", title: "Fundamentos del programa", status: "published" };
-export const DEMO_MODULES = [
-  { id: "demo-m1", title: "Módulo 1: Introducción y contexto", order_index: 0 },
-  { id: "demo-m2", title: "Módulo 2: Herramientas y metodología", order_index: 1 },
-  { id: "demo-m3", title: "Módulo 3: Práctica guiada", order_index: 2 },
-  { id: "demo-m4", title: "Módulo 4: Integración y cierre", order_index: 3 },
-];
-export const DEMO_LESSONS = [
-  { id: "demo-l1", title: "Introducción al programa", module_id: "demo-m1", order_index: 0, summary: "Conoce los objetivos del curso y cómo aprovecharlo al máximo.", content: "Contenido placeholder.", status: "published" },
-  { id: "demo-l2", title: "Contenido principal y ejercicios", module_id: "demo-m1", order_index: 1, summary: "Desarrolla las competencias clave con ejemplos y actividades.", content: "Contenido.", status: "published" },
-];
+const DEMO_COURSE = {
+  id: IA_VIDA_DIARIA_DEMO_COURSE.id,
+  title: IA_VIDA_DIARIA_DEMO_COURSE.title,
+  description: IA_VIDA_DIARIA_DEMO_COURSE.description,
+  status: "published" as const,
+};
+export const DEMO_MODULES = IA_VIDA_DIARIA_DEMO_MODULES;
+export const DEMO_LESSONS = IA_VIDA_DIARIA_DEMO_LESSONS;
 const DEMO_SESSION = {
   id: "demo-session-1",
   cohort_id: "demo-cohort",

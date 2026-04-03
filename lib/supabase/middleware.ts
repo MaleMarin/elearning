@@ -1,9 +1,11 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getDemoMode } from "@/lib/env";
-import { getSupabaseConfig } from "@/lib/config";
+import { useFirebase } from "@/lib/env";
+import {
+  PRECISAR_SESSION_COOKIE,
+  hasSessionCookie,
+  getRoleFromCookie,
+} from "@/lib/auth/session-cookie-edge";
 
-/** Rutas que exigen sesión + enrollment activo (acceso a la experiencia de curso). */
 const PRIVATE_APP_PATHS = [
   "/inicio",
   "/curso",
@@ -14,109 +16,110 @@ const PRIVATE_APP_PATHS = [
   "/cursos",
   "/mi-perfil",
   "/soporte",
+  "/onboarding",
 ];
-const SKIP_AUTH_PATHS = ["/login", "/registro", "/no-inscrito", "/auth/callback"];
+const SKIP_AUTH_PATHS = ["/login", "/registro", "/no-inscrito", "/auth/callback", "/admin/login"];
 
 function isPrivateAppPath(pathname: string): boolean {
   return PRIVATE_APP_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
 }
 
 function skipAuthCheck(pathname: string): boolean {
-  if (pathname.startsWith("/api") || pathname.startsWith("/_next")) return true;
+  if (pathname.startsWith("/api") || pathname.startsWith("/_next") || pathname === "/favicon.ico") return true;
+  // Evitar que peticiones a assets estáticos (p. ej. /next/static sin _) pasen por lógica de sesión
+  if (pathname.startsWith("/next/") || pathname.includes("/static/") || pathname.includes("/chunks/")) return true;
   return SKIP_AUTH_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
 }
 
 export async function updateSession(request: NextRequest) {
-  if (getDemoMode()) return NextResponse.next({ request });
-
-  let response = NextResponse.next({ request });
-  let url: string;
-  let anonKey: string;
-  try {
-    const config = getSupabaseConfig();
-    url = config.url;
-    anonKey = config.anonKey;
-  } catch (e) {
-    console.error("[middleware] Supabase config missing:", e);
-    return NextResponse.next({ request });
-  }
-  const supabase = createServerClient(
-    url,
-    anonKey,
-    {
-      cookies: {
-        get(name: string) {
-          return request.cookies.get(name)?.value;
-        },
-        set(name: string, value: string, options: Record<string, unknown>) {
-          request.cookies.set({ name, value, ...options });
-          response = NextResponse.next({ request });
-          response.cookies.set({ name, value, ...options });
-        },
-        remove(name: string, options: Record<string, unknown>) {
-          request.cookies.set({ name, value: "", ...options });
-          response = NextResponse.next({ request });
-          response.cookies.set({ name, value: "", ...options });
-        },
-      },
-    }
-  );
-  const { data: { user } } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
+  const response = NextResponse.next({ request });
 
-  if (pathname.startsWith("/panel") && !user) {
-    const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(loginUrl);
-  }
+  if (pathname.startsWith("/api")) return response;
+  if (skipAuthCheck(pathname)) return response;
 
-  if (pathname.startsWith("/admin")) {
-    if (!user) {
+  const hasSession = hasSessionCookie(request);
+
+  if (pathname.startsWith("/panel")) {
+    if (!hasSession) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("redirect", pathname);
       return NextResponse.redirect(loginUrl);
     }
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-    const role = profile?.role ?? "student";
-    if (pathname.startsWith("/admin/cohortes") && role !== "admin") {
-      return NextResponse.redirect(new URL("/inicio", request.url));
-    }
-    if (role !== "admin" && role !== "mentor") {
-      return NextResponse.redirect(new URL("/inicio", request.url));
+    return response;
+  }
+
+  if (pathname.startsWith("/superadmin")) {
+    if (!hasSession) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(loginUrl);
     }
     return response;
   }
 
-  if (skipAuthCheck(pathname)) return response;
+  if (pathname.startsWith("/admin")) {
+    if (!hasSession) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+    // En Edge no decodificamos JWT; role siempre null. Las páginas admin validan rol en servidor.
+    const role = getRoleFromCookie(request);
+    if (role !== null) {
+      if (pathname.startsWith("/admin/cohortes") && role !== "admin") {
+        return NextResponse.redirect(new URL("/inicio", request.url));
+      }
+      if (role !== "admin" && role !== "mentor") {
+        return NextResponse.redirect(new URL("/inicio", request.url));
+      }
+    }
+    return response;
+  }
+
   if (!isPrivateAppPath(pathname)) return response;
 
-  if (!user) {
+  if (!hasSession) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
+  if (!useFirebase()) return response;
+
   const origin = request.nextUrl.origin;
   const cookieHeader = request.headers.get("cookie") ?? "";
+  const enrolledCookie = request.cookies.get("pd_enrolled")?.value;
+  const ENROLL_CACHE_SEC = 90;
+
   let enrolled = false;
-  try {
-    const statusRes = await fetch(`${origin}/api/enroll/status`, {
-      headers: { cookie: cookieHeader },
-      cache: "no-store",
-    });
-    const data = await statusRes.json();
-    enrolled = data.enrolled === true;
-  } catch {
-    enrolled = false;
+  if (enrolledCookie === "1") {
+    enrolled = true;
+    response.cookies.set("pd_enrolled", "1", { path: "/", maxAge: ENROLL_CACHE_SEC, sameSite: "lax" });
+    return response;
+  } else {
+    try {
+      const statusRes = await fetch(`${origin}/api/enroll/status`, {
+        headers: { cookie: cookieHeader },
+        cache: "no-store",
+      });
+      const data = await statusRes.json();
+      enrolled = data.enrolled === true;
+    } catch {
+      enrolled = false;
+    }
   }
 
   if (!enrolled) {
-    return NextResponse.redirect(new URL("/no-inscrito", origin));
+    // En desarrollo permitir ver el dashboard sin inscripción para pruebas
+    if (process.env.NODE_ENV === "development") {
+      return response;
+    }
+    const redirectRes = NextResponse.redirect(new URL("/no-inscrito", origin));
+    redirectRes.cookies.set("pd_enrolled", "0", { path: "/", maxAge: ENROLL_CACHE_SEC, sameSite: "lax" });
+    return redirectRes;
   }
 
+  response.cookies.set("pd_enrolled", "1", { path: "/", maxAge: ENROLL_CACHE_SEC, sameSite: "lax" });
   return response;
 }
