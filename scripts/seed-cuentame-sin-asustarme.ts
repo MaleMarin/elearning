@@ -5,12 +5,14 @@ import { getFirestore } from "firebase-admin/firestore";
 const COURSE_ID = "cuentame-sin-asustarme";
 const MODULE_ID = "mod-cuentame-sin-asustarme";
 const QUIZ_ID = "quiz-cuentame-sin-asustarme";
+const CERT_ID = "cert-cuentame-sin-asustarme";
 
 function initAdmin() {
   if (getApps().length > 0) return;
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (!raw) throw new Error("Falta FIREBASE_SERVICE_ACCOUNT_JSON");
-  initializeApp({ credential: cert(JSON.parse(raw)) });
+  const serviceAccount = JSON.parse(raw);
+  initializeApp({ credential: cert(serviceAccount) });
 }
 
 async function run() {
@@ -30,6 +32,7 @@ async function run() {
     status: "published",
     certificado: true,
     publicado: true,
+    audiencias: ["adultos", "cuidadores", "trabajadores_sociales"],
     audienciaEspecial: "acompañantes de personas mayores",
     casoHiloConductor:
       "Mamá de 72 años no quiere usar WhatsApp por miedo pero comparte cadenas",
@@ -39,6 +42,21 @@ async function run() {
       "Enseñar verificación básica sin ansiedad",
       "Identificar estafas frecuentes en personas mayores",
       "Acompañar sin reemplazar autonomía digital",
+    ],
+    fuentes: [
+      "Kaspersky LATAM 2024 — fraudes digitales adultos mayores",
+      "PAHO — barreras de salud digital en adultos mayores",
+      "MIT Civic Media — privacidad y autonomía en LATAM",
+      "danah boyd — It's Complicated",
+      "UNESCO Lifelong Learning — principios de educación de adultos",
+      "CONDUSEF México + PDI Chile — tipos de estafa más comunes",
+    ],
+    estafas_latam: [
+      "Bancaria — tu cuenta será bloqueada",
+      "Familiar en problema — voz clonada con IA",
+      "Premio — ganaste algo de una empresa",
+      "Actualización — actualice sus datos o perderá acceso",
+      "Inversión — multiplica tu dinero con criptomonedas",
     ],
     created_at: now,
     updated_at: now,
@@ -71,92 +89,40 @@ async function run() {
     });
   }
 
-  const questions = [
-    {
-      id: "csa-q1",
-      question: "¿Qué hace más vulnerables digitalmente a personas mayores?",
-      options: [
-        "Menor inteligencia",
-        "No nacer con tecnología",
-        "Confiar más en autoridades que suplantan estafas",
-        "No querer aprender",
-      ],
-      correctAnswer: "Confiar más en autoridades que suplantan estafas",
-    },
-    {
-      id: "csa-q2",
-      question: "¿Qué frase nunca debes usar tras una estafa?",
-      options: ["¿Cuándo fue?", "Todavía podemos hacer algo", "Ya te lo había dicho", "¿Qué pasó?"],
-      correctAnswer: "Ya te lo había dicho",
-    },
-    {
-      id: "csa-q3",
-      question: "Objetivo del acompañamiento digital:",
-      options: [
-        "Que siempre te llamen",
-        "Que dejen de usar teléfono",
-        "Desarrollar autonomía con apoyo cuando haga falta",
-        "Instalar mismas apps que hijos",
-      ],
-      correctAnswer: "Desarrollar autonomía con apoyo cuando haga falta",
-    },
-    {
-      id: "csa-q4",
-      question: "Señal más común en estafas dirigidas a mayores en LATAM:",
-      options: [
-        "Promesas de trabajo",
-        "Urgencia + autoridad institucional",
-        "Ofertas de viajes",
-        "Concursos de fotografía",
-      ],
-      correctAnswer: "Urgencia + autoridad institucional",
-    },
-    {
-      id: "csa-q5",
-      question: "Ante \"el celular me va a hackear\", respuesta útil:",
-      options: [
-        "No, eso no pasa",
-        "Tienes razón, mejor no lo uses",
-        "¿Qué es específicamente lo que te preocupa?",
-        "Es fácil, no te preocupes",
-      ],
-      correctAnswer: "¿Qué es específicamente lo que te preocupa?",
-    },
-    {
-      id: "csa-q6",
-      question: "Si recibe mensaje urgente de banco, ¿qué hacer?",
-      options: [
-        "Responder con datos",
-        "Hacer clic en el link",
-        "No hacer clic y llamar al número al reverso de la tarjeta",
-        "Ignorar siempre mensajes del banco",
-      ],
-      correctAnswer: "No hacer clic y llamar al número al reverso de la tarjeta",
-    },
-  ];
+  const quiz = {
+    id: QUIZ_ID,
+    courseId: COURSE_ID,
+    titulo: "Autoevaluación final",
+    umbral_aprobacion: 4,
+    preguntas: [
+      { id: 1, texto: "¿Qué hace más vulnerables digitalmente a las personas mayores?", opciones: ["Menor inteligencia que los jóvenes", "No haber nacido con tecnología", "Confiar más en autoridades institucionales, que es lo que suplantan las estafas", "No querer aprender cosas nuevas"], correcta: 2 },
+      { id: 2, texto: "¿Cuál frase nunca debes usar si una persona mayor cayó en una estafa?", opciones: ["¿Cuándo fue?", "Todavía podemos hacer algo", "Ya te lo había dicho", "¿Qué pasó?"], correcta: 2 },
+      { id: 3, texto: "El objetivo del acompañamiento digital a personas mayores es:", opciones: ["Que siempre te llamen antes de hacer cualquier cosa", "Que dejen de usar el teléfono para temas delicados", "Que desarrollen autonomía para verificar, con apoyo cuando necesiten", "Que instalen las mismas apps que sus hijos"], correcta: 2 },
+      { id: 4, texto: "¿Cuál es la señal más común en estafas a personas mayores en LATAM?", opciones: ["Promesas de trabajo bien pagado", "Urgencia + autoridad institucional (banco, gobierno, policía)", "Ofertas de viajes internacionales", "Concursos de fotografía"], correcta: 1 },
+      { id: 5, texto: "Cuando una persona mayor dice \"el celular me va a hackear\", la respuesta más útil es:", opciones: ["No, eso no pasa", "Tienes razón, mejor no lo uses", "¿Qué es específicamente lo que te preocupa?", "Es muy fácil, no te preocupes"], correcta: 2 },
+      { id: 6, texto: "¿Qué debe hacer una persona mayor si recibe mensaje urgente supuestamente de su banco?", opciones: ["Responder con sus datos para confirmar", "Hacer clic en el link para verificar", "No hacer clic — llamar al número al reverso de su tarjeta", "Ignorar todos los mensajes del banco"], correcta: 2 }
+    ],
+    questionCount: 6,
+    passingScore: 67,
+    created_at: now,
+    updated_at: now,
+  };
+  await db.collection("quizzes").doc(QUIZ_ID).set(quiz);
 
-  for (const q of questions) {
-    await db.collection("question_bank").doc(q.id).set({
-      ...q, courseId: COURSE_ID, moduleId: MODULE_ID, type: "multiple_choice",
-      difficulty: "easy", explanation: "Respuesta basada en acompañamiento intergeneracional.",
-      tags: [COURSE_ID, "autoevaluacion"], createdAt: now,
-    });
-  }
-
-  await db.collection("quizzes").doc(QUIZ_ID).set({
-    id: QUIZ_ID, courseId: COURSE_ID, moduleId: MODULE_ID,
-    title: "Autoevaluación final — Cuéntame sin asustarme",
-    questionCount: 6, passingScore: 67, timeLimit: 15,
-    randomizeQuestions: false, randomizeOptions: false, maxAttempts: 0, showExplanations: true,
-    createdAt: now, updatedAt: now,
-  });
-
-  await db.collection("certificates").doc(`cert-${COURSE_ID}`).set({
-    id: `cert-${COURSE_ID}`, courseId: COURSE_ID, title: "Certificado de finalización",
-    threshold: 4, totalQuestions: 6,
-    template:
-      "Otorgado a {{nombre}} por completar el curso Cuéntame sin asustarme.",
-    created_at: now, updated_at: now,
+  await db.collection("certificates").doc(CERT_ID).set({
+    id: CERT_ID,
+    courseId: COURSE_ID,
+    courseTitle: "Cuéntame sin asustarme",
+    courseColor: "#6C3483",
+    template: {
+      fondo: "#F5F0E8",
+      logo: "/public/logo-precisar.png",
+      texto_base: "{nombre} completó el curso Cuéntame sin asustarme de Precisar Aprende.",
+      licencia: "CC BY 4.0",
+      verificacion_url: "https://precisar.net/verificar/",
+    },
+    created_at: now,
+    updated_at: now,
   });
 
   console.log("✅ Curso 'Cuéntame sin asustarme' creado");

@@ -5,12 +5,14 @@ import { getFirestore } from "firebase-admin/firestore";
 const COURSE_ID = "clima-sin-catastrofe";
 const MODULE_ID = "mod-clima-sin-catastrofe";
 const QUIZ_ID = "quiz-clima-sin-catastrofe";
+const CERT_ID = "cert-clima-sin-catastrofe";
 
 function initAdmin() {
   if (getApps().length > 0) return;
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (!raw) throw new Error("Falta FIREBASE_SERVICE_ACCOUNT_JSON");
-  initializeApp({ credential: cert(JSON.parse(raw)) });
+  const serviceAccount = JSON.parse(raw);
+  initializeApp({ credential: cert(serviceAccount) });
 }
 
 async function run() {
@@ -30,13 +32,29 @@ async function run() {
     status: "published",
     certificado: true,
     publicado: true,
-    casoHiloConductor: "Nota viral sobre CO2 del volcán vs autos",
+    audiencias: ["adultos", "docentes", "activistas"],
+    casoHiloConductor: "Nota viral: el volcán emite más CO₂ que todos los autos del mundo",
     objetivos: [
       "Distinguir negacionismo de escepticismo legítimo",
       "Identificar 5 técnicas del negacionismo climático",
       "Evaluar afirmaciones con fuentes verificables",
       "Comunicar clima sin alarmismo ni minimización",
       "Responder conversaciones difíciles sobre cambio climático",
+    ],
+    fuentes: [
+      "UNESCO MGIEP Noviembre 2025 — curso gratuito desinformación climática",
+      "NOAA Climate.gov — misconception-based learning",
+      "Cook y Lewandowsky 2017 — Science — inoculation theory",
+      "PLOS Climate Octubre 2025 — critical thinking y empatía",
+      "Skeptical Science — Cranky Uncle — 5 técnicas negacionismo",
+      "IPCC — 97% consenso científico",
+    ],
+    tecnicas_negacionismo: [
+      "Falsa equivalencia científica",
+      "La causa natural",
+      "La catástrofe inventada",
+      "La conspiración",
+      "El dato real en contexto falso",
     ],
     created_at: now,
     updated_at: now,
@@ -69,93 +87,40 @@ async function run() {
     });
   }
 
-  const questions = [
-    {
-      id: "csc-q1",
-      question: "¿Cuánto CO2 emiten volcanes comparado con actividad humana?",
-      options: [
-        "Los volcanes emiten más",
-        "Son equivalentes",
-        "Volcanes emiten aprox. 180 veces menos",
-        "Volcanes no emiten CO2",
-      ],
-      correctAnswer: "Volcanes emiten aprox. 180 veces menos",
-    },
-    {
-      id: "csc-q2",
-      question: "¿Qué porcentaje de climatólogos coincide en causa humana?",
-      options: ["51%", "75%", "97%", "100%"],
-      correctAnswer: "97%",
-    },
-    {
-      id: "csc-q3",
-      question: "¿Qué es inoculación en educación climática?",
-      options: [
-        "Vacunarse para estudiar",
-        "Exponer versión débil de desinformación y sus técnicas antes",
-        "Prohibir contenido negacionista",
-        "Solo enseñar datos positivos",
-      ],
-      correctAnswer:
-        "Exponer versión débil de desinformación y sus técnicas antes",
-    },
-    {
-      id: "csc-q4",
-      question: "¿Cuál técnica negacionista es más difícil de detectar?",
-      options: [
-        "Conspiración",
-        "Catástrofe inventada",
-        "Dato real en contexto falso",
-        "Falsa equivalencia científica",
-      ],
-      correctAnswer: "Dato real en contexto falso",
-    },
-    {
-      id: "csc-q5",
-      question: "¿Por qué el catastrofismo también puede ser problema?",
-      options: [
-        "Porque no es grave",
-        "Puede producir parálisis y eco-ansiedad",
-        "Porque ayuda a negacionistas",
-        "Porque OMS lo prohíbe",
-      ],
-      correctAnswer: "Puede producir parálisis y eco-ansiedad",
-    },
-    {
-      id: "csc-q6",
-      question: "¿Cuál es fuente confiable para verificar clima?",
-      options: [
-        "Blog ecologista radical",
-        "Publicación de petrolera",
-        "Climate Feedback",
-        "Comentarios en X",
-      ],
-      correctAnswer: "Climate Feedback",
-    },
-  ];
+  const quiz = {
+    id: QUIZ_ID,
+    courseId: COURSE_ID,
+    titulo: "Autoevaluación final",
+    umbral_aprobacion: 4,
+    preguntas: [
+      { id: 1, texto: "¿Cuánto CO₂ emiten los volcanes comparado con la actividad humana?", opciones: ["Los volcanes emiten más", "Son cantidades equivalentes", "Los volcanes emiten aproximadamente 180 veces menos", "Los volcanes no emiten CO₂"], correcta: 2 },
+      { id: 2, texto: "¿Qué porcentaje de climatólogos publicados coincide en que el cambio climático es causado por humanos?", opciones: ["51%", "75%", "97%", "100%"], correcta: 2 },
+      { id: 3, texto: "¿Qué es la inoculación en educación climática?", opciones: ["Vacunarse para estudiar mejor", "Exponer al estudiante a versiones débiles de la desinformación y sus técnicas antes de encontrarla", "Prohibir acceso a información negacionista", "Solo enseñar datos positivos"], correcta: 1 },
+      { id: 4, texto: "¿Cuál técnica negacionista es más difícil de detectar?", opciones: ["La conspiración", "La catástrofe inventada", "El dato real en un contexto falso", "La falsa equivalencia científica"], correcta: 2 },
+      { id: 5, texto: "¿Por qué el catastrofismo climático también puede ser problema de comunicación?", opciones: ["Porque el cambio climático no es tan grave", "Porque puede producir parálisis y eco-ansiedad en lugar de acción informada", "Porque le da argumentos a los negacionistas", "Porque está prohibido por la OMS"], correcta: 1 },
+      { id: 6, texto: "¿Cuál es una fuente confiable para verificar afirmaciones climáticas?", opciones: ["Un blog de ecologismo radical", "Una publicación de empresa petrolera", "Climate Feedback — verificador especializado", "Comentarios de científicos en Twitter"], correcta: 2 }
+    ],
+    questionCount: 6,
+    passingScore: 67,
+    created_at: now,
+    updated_at: now,
+  };
+  await db.collection("quizzes").doc(QUIZ_ID).set(quiz);
 
-  for (const q of questions) {
-    await db.collection("question_bank").doc(q.id).set({
-      ...q, courseId: COURSE_ID, moduleId: MODULE_ID, type: "multiple_choice",
-      difficulty: "easy", explanation: "Respuesta basada en consenso científico.",
-      tags: [COURSE_ID, "autoevaluacion"], createdAt: now,
-    });
-  }
-
-  await db.collection("quizzes").doc(QUIZ_ID).set({
-    id: QUIZ_ID, courseId: COURSE_ID, moduleId: MODULE_ID,
-    title: "Autoevaluación final — Clima sin catástrofe",
-    questionCount: 6, passingScore: 67, timeLimit: 15,
-    randomizeQuestions: false, randomizeOptions: false, maxAttempts: 0, showExplanations: true,
-    createdAt: now, updatedAt: now,
-  });
-
-  await db.collection("certificates").doc(`cert-${COURSE_ID}`).set({
-    id: `cert-${COURSE_ID}`, courseId: COURSE_ID, title: "Certificado de finalización",
-    threshold: 4, totalQuestions: 6,
-    template:
-      "Otorgado a {{nombre}} por completar el curso Clima sin catástrofe.",
-    created_at: now, updated_at: now,
+  await db.collection("certificates").doc(CERT_ID).set({
+    id: CERT_ID,
+    courseId: COURSE_ID,
+    courseTitle: "Clima sin catástrofe",
+    courseColor: "#145A32",
+    template: {
+      fondo: "#F5F0E8",
+      logo: "/public/logo-precisar.png",
+      texto_base: "{nombre} completó el curso Clima sin catástrofe de Precisar Aprende.",
+      licencia: "CC BY 4.0",
+      verificacion_url: "https://precisar.net/verificar/",
+    },
+    created_at: now,
+    updated_at: now,
   });
 
   console.log("✅ Curso 'Clima sin catástrofe' creado");

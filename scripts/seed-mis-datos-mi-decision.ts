@@ -5,12 +5,14 @@ import { getFirestore } from "firebase-admin/firestore";
 const COURSE_ID = "mis-datos-mi-decision";
 const MODULE_ID = "mod-mis-datos-mi-decision";
 const QUIZ_ID = "quiz-mis-datos-mi-decision";
+const CERT_ID = "cert-mis-datos-mi-decision";
 
 function initAdmin() {
   if (getApps().length > 0) return;
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (!raw) throw new Error("Falta FIREBASE_SERVICE_ACCOUNT_JSON");
-  initializeApp({ credential: cert(JSON.parse(raw)) });
+  const serviceAccount = JSON.parse(raw);
+  initializeApp({ credential: cert(serviceAccount) });
 }
 
 async function run() {
@@ -30,6 +32,7 @@ async function run() {
     status: "published",
     certificado: true,
     publicado: true,
+    audiencias: ["adultos", "personas_mayores", "municipios"],
     casoHiloConductor: "Anuncio que aparece después de una conversación",
     objetivos: [
       "Entender qué datos recopilan apps",
@@ -37,6 +40,12 @@ async function run() {
       "Aplicar configuraciones básicas de privacidad",
       "Entender políticas de privacidad en simple",
       "Conocer derechos digitales en Chile y México",
+    ],
+    fuentes: [
+      "Harvard Online — Data Privacy and Technology",
+      "IAPP Foundations of Privacy — FIPs",
+      "MIT Civic Media — Youth and Privacy in the Americas",
+      "Ley 19.628 Chile + LFPDPPP México",
     ],
     created_at: now,
     updated_at: now,
@@ -69,99 +78,40 @@ async function run() {
     });
   }
 
-  const questions = [
-    {
-      id: "mdmd-q1",
-      question: "¿Por qué es más probable algoritmo y no micrófono siempre activo?",
-      options: [
-        "Micrófonos no funcionan",
-        "Micrófono siempre activo consume batería y sería detectable",
-        "Está prohibido por ley",
-        "No hay reconocimiento de voz",
-      ],
-      correctAnswer: "Micrófono siempre activo consume batería y sería detectable",
-    },
-    {
-      id: "mdmd-q2",
-      question: "¿Qué significa privacidad por diseño?",
-      options: [
-        "Interfaz amigable",
-        "Protección de datos desde el inicio del desarrollo",
-        "Usuario diseña ajustes",
-        "Logo de candado",
-      ],
-      correctAnswer: "Protección de datos desde el inicio del desarrollo",
-    },
-    {
-      id: "mdmd-q3",
-      question: "En Chile, para eliminar datos personales, ¿qué ejerces?",
-      options: [
-        "Derecho al silencio",
-        "Derecho de cancelación/acceso equivalente en Ley 19.628",
-        "Derecho de autor",
-        "Transparencia pública",
-      ],
-      correctAnswer:
-        "Derecho de cancelación/acceso equivalente en Ley 19.628",
-    },
-    {
-      id: "mdmd-q4",
-      question: "¿Qué configuración de privacidad es más importante?",
-      options: [
-        "Apagar Bluetooth siempre",
-        "No instalar apps gratuitas",
-        "Revisar permisos de ubicación, micrófono y contactos",
-        "Usar solo WiFi pública",
-      ],
-      correctAnswer: "Revisar permisos de ubicación, micrófono y contactos",
-    },
-    {
-      id: "mdmd-q5",
-      question: "¿Qué es consentimiento informado en privacidad digital?",
-      options: [
-        "Empresa informa qué datos toma y para qué antes de aceptar",
-        "Documento notarial",
-        "Política larga técnica",
-        "Aprobación gubernamental",
-      ],
-      correctAnswer:
-        "Empresa informa qué datos toma y para qué antes de aceptar",
-    },
-    {
-      id: "mdmd-q6",
-      question: "¿Por qué leer completa la política no es solución práctica?",
-      options: [
-        "Está en inglés",
-        "Tiene copyright",
-        "Suelen ser muy largas y técnicas",
-        "Solo aplica en UE",
-      ],
-      correctAnswer: "Suelen ser muy largas y técnicas",
-    },
-  ];
+  const quiz = {
+    id: QUIZ_ID,
+    courseId: COURSE_ID,
+    titulo: "Autoevaluación final",
+    umbral_aprobacion: 4,
+    preguntas: [
+      { id: 1, texto: "¿Por qué es más probable que un anuncio coincidente venga del algoritmo y no del micrófono?", opciones: ["Los micrófonos no funcionan en teléfonos modernos", "Activar el micrófono constantemente consume batería y sería detectable", "Las empresas tienen prohibido usar el micrófono", "La tecnología de voz no existe en teléfonos"], correcta: 1 },
+      { id: 2, texto: "¿Qué significa privacidad por diseño?", opciones: ["Que las apps tienen colores amigables", "Que la protección de datos se incorpora desde el inicio del desarrollo", "Que el usuario diseña sus configuraciones", "Que la app tiene un logo de candado"], correcta: 1 },
+      { id: 3, texto: "En Chile, si quieres que una empresa elimine tus datos, ¿qué derecho ejerces?", opciones: ["Derecho al silencio", "Derecho de cancelación bajo la ley 19.628", "Derecho de autor", "Derecho de acceso a información pública"], correcta: 1 },
+      { id: 4, texto: "¿Qué configuración de privacidad es más importante en un teléfono?", opciones: ["Apagar el Bluetooth siempre", "No instalar apps gratuitas", "Revisar qué apps tienen acceso a ubicación, micrófono y contactos", "Usar solo redes WiFi públicas"], correcta: 2 },
+      { id: 5, texto: "¿Qué es el consentimiento informado en privacidad digital?", opciones: ["Que la empresa te informa qué datos recopila y para qué, antes de que aceptes", "Que el usuario firma documento notarial", "Que la app tiene política de privacidad aunque sea larga", "Que el gobierno aprueba la política"], correcta: 0 },
+      { id: 6, texto: "¿Por qué leer completa una política de privacidad no es solución práctica?", opciones: ["Están en inglés", "Tienen copyright", "Son deliberadamente largas y técnicas — nadie tiene tiempo ni contexto para leerlas", "Solo aplican en la Unión Europea"], correcta: 2 }
+    ],
+    questionCount: 6,
+    passingScore: 67,
+    created_at: now,
+    updated_at: now,
+  };
+  await db.collection("quizzes").doc(QUIZ_ID).set(quiz);
 
-  for (const q of questions) {
-    await db.collection("question_bank").doc(q.id).set({
-      ...q, courseId: COURSE_ID, moduleId: MODULE_ID, type: "multiple_choice",
-      difficulty: "easy", explanation: "Respuesta basada en fundamentos de privacidad.",
-      tags: [COURSE_ID, "autoevaluacion"], createdAt: now,
-    });
-  }
-
-  await db.collection("quizzes").doc(QUIZ_ID).set({
-    id: QUIZ_ID, courseId: COURSE_ID, moduleId: MODULE_ID,
-    title: "Autoevaluación final — Mis datos, mi decisión",
-    questionCount: 6, passingScore: 67, timeLimit: 15,
-    randomizeQuestions: false, randomizeOptions: false, maxAttempts: 0, showExplanations: true,
-    createdAt: now, updatedAt: now,
-  });
-
-  await db.collection("certificates").doc(`cert-${COURSE_ID}`).set({
-    id: `cert-${COURSE_ID}`, courseId: COURSE_ID, title: "Certificado de finalización",
-    threshold: 4, totalQuestions: 6,
-    template:
-      "Otorgado a {{nombre}} por completar el curso Mis datos, mi decisión.",
-    created_at: now, updated_at: now,
+  await db.collection("certificates").doc(CERT_ID).set({
+    id: CERT_ID,
+    courseId: COURSE_ID,
+    courseTitle: "Mis datos, mi decisión",
+    courseColor: "#1A5276",
+    template: {
+      fondo: "#F5F0E8",
+      logo: "/public/logo-precisar.png",
+      texto_base: "{nombre} completó el curso Mis datos, mi decisión de Precisar Aprende.",
+      licencia: "CC BY 4.0",
+      verificacion_url: "https://precisar.net/verificar/",
+    },
+    created_at: now,
+    updated_at: now,
   });
 
   console.log("✅ Curso 'Mis datos, mi decisión' creado");
