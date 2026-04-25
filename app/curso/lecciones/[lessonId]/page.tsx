@@ -10,7 +10,6 @@ import {
   PageSection,
   Badge,
   Toast,
-  ProgressBar,
 } from "@/components/ui";
 import { simpleMarkdownToHtml } from "@/lib/markdown";
 import type { CursoLeccionApiResponse } from "@/app/api/curso/lecciones/[lessonId]/route";
@@ -303,6 +302,17 @@ export default function CursoLeccionPage() {
   const estimatedLabel = lesson.estimated_minutes != null && lesson.estimated_minutes > 0
     ? `~${lesson.estimated_minutes} min`
     : null;
+  const accentByCourse: Record<string, string> = {
+    "antes-de-compartir": "var(--curso-1, #DB5227)",
+    "quien-hablo": "var(--curso-2, #023661)",
+    "el-que-mas-grita": "var(--curso-3, #1B6B3A)",
+    "salud-sin-panico": "var(--curso-4, #7B2D8B)",
+    "grupo-de-profes": "var(--curso-5, #B85C00)",
+    "mis-datos-mi-decision": "var(--curso-6, #1A5276)",
+    "clima-sin-catastrofe": "var(--curso-7, #145A32)",
+    "cuentame-sin-asustarme": "var(--curso-8, #6C3483)",
+  };
+  const courseAccent = api.courseId ? accentByCourse[api.courseId] ?? "var(--color-azul)" : "var(--color-azul)";
 
   return (
     <>
@@ -350,11 +360,27 @@ export default function CursoLeccionPage() {
               )}
             </span>
           </div>
-          <ProgressBar
-            value={progressValue}
-            max={totalLessons}
-            aria-label={`Progreso: ${progressValue} de ${totalLessons} lecciones completadas`}
-          />
+          <div className="grid grid-cols-8 gap-1" aria-label={`Paso ${lessonIndex} de 8`}>
+            {Array.from({ length: 8 }, (_, i) => {
+              const n = i + 1;
+              const state = n < lessonIndex ? "done" : n === lessonIndex ? "active" : "pending";
+              return (
+                <span
+                  key={n}
+                  className={`h-3 rounded-full ${state === "active" ? "animate-pulse" : ""}`}
+                  style={{
+                    background:
+                      state === "active"
+                        ? "#DB5227"
+                        : state === "done"
+                          ? courseAccent
+                          : "rgba(255,255,255,0.2)",
+                  }}
+                />
+              );
+            })}
+          </div>
+          <p className="text-xs text-[var(--ink-muted)]">Paso {lessonIndex} de 8</p>
         </div>
       )}
 

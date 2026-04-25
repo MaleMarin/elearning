@@ -40,6 +40,12 @@
   --surface: rgba(255, 255, 255, 0.04);
   --surface-border: rgba(255, 255, 255, 0.08);
   --surface-hover: rgba(219, 82, 39, 0.1);
+  --curso-3: #1B6B3A;
+  --curso-4: #7B2D8B;
+  --curso-5: #B85C00;
+  --curso-6: #1A5276;
+  --curso-7: #145A32;
+  --curso-8: #6C3483;
 
   /* Tipografía (next/font inyecta --font-bebas, --font-instrument, --font-syne) */
   --font-display: var(--font-bebas), "Bebas Neue", sans-serif;
