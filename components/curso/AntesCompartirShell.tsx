@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GlosarioPanel } from "@/components/curso/GlosarioPanel";
 
 interface StepInfo {
   current: number;
@@ -11,11 +12,13 @@ export function AntesCompartirShell({
   duration,
   children,
   step,
+  siglas = [],
 }: {
   title: string;
   duration: string;
   children: React.ReactNode;
   step: StepInfo;
+  siglas?: string[];
 }) {
   return (
     <main className="mx-auto w-full max-w-4xl px-3 py-6 sm:px-4">
@@ -41,6 +44,7 @@ export function AntesCompartirShell({
       <ProgressSteps current={step.current} total={8} />
 
       <div className="mt-5 space-y-4">{children}</div>
+      <GlosarioPanel siglas={siglas} />
     </main>
   );
 }

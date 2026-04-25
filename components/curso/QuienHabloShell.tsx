@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { GlosarioPanel } from "@/components/curso/GlosarioPanel";
 
 export function QuienHabloShell({
   title,
   duration,
   step,
   children,
+  siglas = [],
 }: {
   title: string;
   duration: string;
   step: number;
   children: React.ReactNode;
+  siglas?: string[];
 }) {
   return (
     <main className="mx-auto w-full max-w-4xl px-3 py-6 sm:px-4">
@@ -51,6 +54,7 @@ export function QuienHabloShell({
         </div>
       </div>
       <div className="mt-5 space-y-4">{children}</div>
+      <GlosarioPanel siglas={siglas} />
     </main>
   );
 }
