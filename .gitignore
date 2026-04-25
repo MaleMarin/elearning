@@ -17,6 +17,8 @@ dist
 .env.production.local
 .env*.local
 .env.sentry-build-plugin
+*.json.key
+keys/
 
 # Debug / IDE
 npm-debug.log*
