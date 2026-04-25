@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getFirebaseAuth } from "@/lib/firebase/client";
 import { getDemoMode } from "@/lib/env";
+import { resolvePostLoginPath, roleFromLoginResponse } from "@/lib/auth/post-login-redirect";
 
 export function RegisterForm() {
   const [email, setEmail] = useState("");
@@ -35,12 +36,12 @@ export function RegisterForm() {
           }),
           credentials: "include",
         });
+        const loginJson = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
-          setError((data as { error?: string }).error ?? "No pudimos crear la sesión. Intenta de nuevo.");
+          setError((loginJson as { error?: string }).error ?? "No pudimos crear la sesión. Intenta de nuevo.");
           return;
         }
-        window.location.href = "/inicio";
+        window.location.href = resolvePostLoginPath("/inicio", roleFromLoginResponse(loginJson));
         return;
       } catch {
         setError("No pudimos crear la cuenta. Intenta de nuevo.");
@@ -67,8 +68,9 @@ export function RegisterForm() {
         body: JSON.stringify({ idToken }),
         credentials: "include",
       });
-      if (!res.ok) throw new Error("Error al crear sesión");
-      window.location.href = "/onboarding/diagnostic";
+      const loginJson = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error((loginJson as { error?: string }).error ?? "Error al crear sesión");
+      window.location.href = resolvePostLoginPath("/inicio", roleFromLoginResponse(loginJson));
       return;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";

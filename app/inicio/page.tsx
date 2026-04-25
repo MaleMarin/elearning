@@ -234,6 +234,21 @@ const TIPO_CONFIG: Record<string, { color: string; emoji: string }> = {
 export default function DashboardAlumno() {
   const pathname = usePathname()
   const router = useRouter()
+
+  useEffect(() => {
+    let cancelled = false
+    fetch("/api/auth/me", { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { role?: string } | null) => {
+        if (cancelled || !d?.role) return
+        if (d.role === "facilitador") router.replace("/facilitador")
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [router])
+
   const { theme, setTheme } = useTheme()
   const isDark = theme === 'dark'
   const NM = isDark ? NM_DARK : NM_LIGHT

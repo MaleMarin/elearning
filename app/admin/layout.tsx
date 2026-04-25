@@ -1,43 +1,28 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { getDemoMode } from "@/lib/env";
-import { Shield } from "lucide-react";
+import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const [showMfaBanner, setShowMfaBanner] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
-    if (getDemoMode()) return;
+    if (!pathname || pathname.startsWith("/admin/login")) return;
+    let cancelled = false;
     fetch("/api/auth/me", { credentials: "include" })
-      .then((r) => r.json())
-      .then((data: { role?: string; mfaEnabled?: boolean }) => {
-        if (data?.role === "admin" && data?.mfaEnabled === false) {
-          setShowMfaBanner(true);
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { role?: string } | null) => {
+        if (cancelled || !data) return;
+        if (data.role !== "admin") {
+          router.replace(data.role === "facilitador" ? "/facilitador" : "/inicio");
         }
       })
       .catch(() => {});
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname, router]);
 
-  return (
-    <>
-      {showMfaBanner && (
-        <div
-          role="alert"
-          className="bg-[var(--amber-soft)] border-b border-[var(--amber)] text-[var(--ink)] py-3 px-4 flex flex-wrap items-center justify-center gap-2 text-sm"
-        >
-          <Shield className="w-4 h-4 flex-shrink-0" aria-hidden />
-          <span>Tu cuenta no tiene verificación en dos pasos activada. Actívala ahora para proteger la plataforma.</span>
-          <Link
-            href="/admin/seguridad"
-            className="font-medium text-[var(--primary)] underline hover:no-underline"
-          >
-            Activar en Seguridad
-          </Link>
-        </div>
-      )}
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

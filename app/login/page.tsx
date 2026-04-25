@@ -7,6 +7,7 @@ import { getFirebaseAuth } from "@/lib/firebase/client";
 import { getDemoMode } from "@/lib/env";
 import { getMfaResolverFromError } from "@/lib/auth/mfa";
 import { MFAChallenge } from "@/components/auth/MFAChallenge";
+import { resolvePostLoginPath, roleFromLoginResponse } from "@/lib/auth/post-login-redirect";
 import type { MultiFactorResolver } from "firebase/auth";
 
 const LOGO_MARK = (
@@ -70,13 +71,13 @@ function LoginPageContent() {
         body: JSON.stringify({ email: "demo@precisar.local", password: "demo", demo: true }),
         credentials: "include",
       });
+      const loginJson = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setError((data as { error?: string }).error ?? "No pudimos iniciar sesión en demo. Intenta de nuevo.");
+        setError((loginJson as { error?: string }).error ?? "No pudimos iniciar sesión en demo. Intenta de nuevo.");
         return;
       }
       // Recarga completa para que el navegador envíe la cookie en la siguiente petición
-      window.location.href = redirectTo;
+      window.location.href = resolvePostLoginPath(redirectTo, roleFromLoginResponse(loginJson));
     } catch {
       setError("No pudimos iniciar sesión en demo. Intenta de nuevo.");
     } finally {
@@ -96,12 +97,12 @@ function LoginPageContent() {
           body: JSON.stringify({ email: email || "demo@precisar.local", password }),
           credentials: "include",
         });
+        const loginJson = await res.json().catch(() => ({}));
         if (!res.ok) {
           setError("No pudimos iniciar sesión. Intenta de nuevo.");
           return;
         }
-        router.push(redirectTo);
-        router.refresh();
+        window.location.href = resolvePostLoginPath(redirectTo, roleFromLoginResponse(loginJson));
         return;
       }
       const auth = getFirebaseAuth();
@@ -126,7 +127,7 @@ function LoginPageContent() {
         }
         throw new Error((loginData as { error?: string }).error ?? "Error al crear sesión");
       }
-      window.location.href = redirectTo;
+      window.location.href = resolvePostLoginPath(redirectTo, roleFromLoginResponse(loginData));
       return;
     } catch (err) {
       if (!getDemoMode() && email) {
@@ -185,7 +186,7 @@ function LoginPageContent() {
       });
       const loginData = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((loginData as { error?: string }).error ?? "Error al crear sesión");
-      window.location.href = redirectTo;
+      window.location.href = resolvePostLoginPath(redirectTo, roleFromLoginResponse(loginData));
       return;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error al crear sesión");
@@ -216,7 +217,7 @@ function LoginPageContent() {
       });
       const loginData = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((loginData as { error?: string }).error ?? "Error al crear sesión");
-      window.location.href = redirectTo;
+      window.location.href = resolvePostLoginPath(redirectTo, roleFromLoginResponse(loginData));
       return;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Error al iniciar con Google";
@@ -249,7 +250,7 @@ function LoginPageContent() {
       });
       const loginData = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((loginData as { error?: string }).error ?? "Error al crear sesión");
-      window.location.href = redirectTo;
+      window.location.href = resolvePostLoginPath(redirectTo, roleFromLoginResponse(loginData));
       return;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Error al iniciar con Microsoft";

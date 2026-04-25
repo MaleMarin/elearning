@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { DEMO_USER, DEMO_USER_DISPLAY_NAME } from "@/lib/supabase/demo-mock";
+import { DEMO_USER, DEMO_USER_DISPLAY_NAME } from "@/lib/demo/mock-data";
 import { getAuthFromRequest } from "@/lib/firebase/auth-request";
 import { getFirebaseAdminFirestore } from "@/lib/firebase/admin";
-import { useFirebase } from "@/lib/env";
+import { getDemoMode, useFirebase } from "@/lib/env";
 import {
   getOrCreateThread,
   addMessage,
@@ -260,28 +259,16 @@ export async function POST(req: NextRequest) {
       } catch {
         return NextResponse.json({ error: "No autorizado" }, { status: 401 });
       }
+    } else if (getDemoMode()) {
+      userId = DEMO_USER.id;
+      role = "student";
+      userEmail = DEMO_USER.email;
+      userDisplayName = DEMO_USER_DISPLAY_NAME;
     } else {
-      const supabase = await createServerSupabaseClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user) {
-        return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-      }
-      userId = user.id;
-      userEmail = user.email ?? null;
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("role, full_name")
-        .eq("id", user.id)
-        .single();
-      role = (profile?.role ?? "student") as string;
-      const fn = (profile as { full_name?: string } | null)?.full_name;
-      userDisplayName = (typeof fn === "string" && fn.trim() ? fn.trim() : null) ?? userEmail?.split("@")[0] ?? null;
-      if (userId === DEMO_USER.id) userDisplayName = DEMO_USER_DISPLAY_NAME;
+      return NextResponse.json({ error: "No autorizado" }, { status: 401 });
     }
 
-    if (!["student", "mentor", "admin"].includes(role)) {
+    if (!["student", "mentor", "admin", "facilitador"].includes(role)) {
       return NextResponse.json(
         { error: "Rol no autorizado para el asistente" },
         { status: 403 }
