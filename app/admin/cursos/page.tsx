@@ -13,7 +13,7 @@ import {
   Alert,
 } from "@/components/ui";
 import { CourseGrid, type CourseGridItem } from "@/components/admin/CourseGrid";
-import { Plus, ChevronLeft, BookOpen, RefreshCw, Sparkles } from "lucide-react";
+import { Plus, ChevronLeft, BookOpen, RefreshCw } from "lucide-react";
 
 type Course = {
   id: string;
@@ -212,16 +212,10 @@ export default function AdminCursosPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h3 className="text-lg font-semibold text-[var(--ink)]">Crear curso</h3>
               {!createOpen ? (
-                <>
-                  <SecondaryButton href="/admin/cursos/generar">
-                    <Sparkles className="w-4 h-4" />
-                    Generar con IA
-                  </SecondaryButton>
-                  <PrimaryButton onClick={() => setCreateOpen(true)}>
-                    <Plus className="w-4 h-4" />
-                    Crear curso
-                  </PrimaryButton>
-                </>
+                <PrimaryButton onClick={() => setCreateOpen(true)}>
+                  <Plus className="w-4 h-4" />
+                  Crear curso
+                </PrimaryButton>
               ) : (
                 <SecondaryButton onClick={() => setCreateOpen(false)}>Cancelar</SecondaryButton>
               )}
