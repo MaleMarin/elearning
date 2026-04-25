@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { getDemoMode } from "@/lib/env";
 
 export interface AccessGuardProps {
@@ -13,8 +12,7 @@ export interface AccessGuardProps {
 
 /**
  * Guardia de acceso opcional para uso en cliente.
- * El middleware ya protege las rutas; este componente sirve para páginas
- * que quieran mostrar un estado de carga o redirigir antes de renderizar.
+ * El middleware ya protege las rutas; este componente usa /api/auth/me (Firebase session).
  */
 export function AccessGuard({ children, requireEnrollment = true }: AccessGuardProps) {
   const router = useRouter();
@@ -31,10 +29,9 @@ export function AccessGuard({ children, requireEnrollment = true }: AccessGuardP
     let cancelled = false;
 
     async function check() {
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
+      const meRes = await fetch("/api/auth/me", { credentials: "include" });
       if (cancelled) return;
-      if (!user) {
+      if (!meRes.ok) {
         router.replace("/login");
         return;
       }
@@ -55,7 +52,9 @@ export function AccessGuard({ children, requireEnrollment = true }: AccessGuardP
     }
 
     check();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [router, requireEnrollment]);
 
   if (!ready || !allowed) {

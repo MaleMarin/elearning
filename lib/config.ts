@@ -1,10 +1,8 @@
 /**
  * Configuración por entorno. Nunca hardcodear URLs ni keys.
  * Todas las variables se leen de process.env.
- * Con NEXT_PUBLIC_DEMO_MODE=true no se exigen keys de Supabase.
+ * Con NEXT_PUBLIC_DEMO_MODE=true no se exigen keys de Firebase.
  */
-
-import { getDemoMode, validateEnv } from "@/lib/env";
 
 export type NodeEnv = "development" | "test" | "production";
 
@@ -36,26 +34,6 @@ export function getSiteUrl(): string {
   if (u && u !== "") return u.replace(/\/$/, "");
   if (env("VERCEL_URL")) return `https://${env("VERCEL_URL")}`;
   return "http://localhost:3000";
-}
-
-/** Supabase: obligatorios en modo real; en demo devuelve valores placeholder para no romper build. */
-export function getSupabaseConfig() {
-  if (getDemoMode()) {
-    return {
-      url: env("NEXT_PUBLIC_SUPABASE_URL") || "https://demo.supabase.co",
-      anonKey: env("NEXT_PUBLIC_SUPABASE_ANON_KEY") || "demo-anon-key",
-    };
-  }
-  validateEnv();
-  const url = env("NEXT_PUBLIC_SUPABASE_URL");
-  const anonKey = env("NEXT_PUBLIC_SUPABASE_ANON_KEY");
-  if (!url || !anonKey) throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY");
-  return { url, anonKey };
-}
-
-/** Service role: solo servidor; no exponer al cliente. */
-export function getSupabaseServiceRoleKey(): string | undefined {
-  return env("SUPABASE_SERVICE_ROLE_KEY");
 }
 
 /** WhatsApp (opcional). */

@@ -17,5 +17,5 @@
     "paths": { "@/*": ["./*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.d.ts", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "jest.setup.ts"]
+  "exclude": ["node_modules", "jest.setup.ts", "archive", "scripts", "lib/seed"]
 }

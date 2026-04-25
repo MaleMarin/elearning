@@ -19,7 +19,7 @@ import {
   getInstitutionIdForUser,
   extractConceptsAndUpdateGraph,
 } from "@/lib/services/knowledge-graph";
-import { DEMO_LESSONS } from "@/lib/supabase/demo-mock";
+import { DEMO_LESSONS } from "@/lib/demo/mock-data";
 import {
   readDemoLessonProgressMap,
   withLessonMarkedComplete,

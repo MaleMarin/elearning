@@ -3,14 +3,13 @@
  */
 import { NextRequest, NextResponse } from "next/server";
 import { unstable_cache } from "next/cache";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getDemoMode, useFirebase } from "@/lib/env";
 import { getAuthFromRequest } from "@/lib/firebase/auth-request";
 import * as firebaseContent from "@/lib/services/firebase-content";
 import * as h5pService from "@/lib/services/h5p";
 import type { H5PContentPayload } from "@/lib/services/h5p";
 import { getBlocksForRender, type LessonBlock } from "@/lib/services/lessonBlocks";
-import { DEMO_LESSONS, DEMO_MODULES, DEMO_COURSE_ID } from "@/lib/supabase/demo-mock";
+import { DEMO_LESSONS, DEMO_MODULES, DEMO_COURSE_ID } from "@/lib/demo/mock-data";
 
 export const dynamic = "force-dynamic";
 
@@ -248,139 +247,5 @@ export async function GET(
     }
   }
 
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
-
-  const emptyLessonResponse = {
-    lesson: null as CursoLessonDetail | null,
-    courseId: null as string | null,
-    module: null as CursoLeccionModuleContext | null,
-    prevLessonId: null as string | null,
-    nextLessonId: null as string | null,
-    totalLessons: 0,
-    lessonIndex: 0,
-    notFound: true as const,
-  };
-
-  const { data: enrollment } = await supabase
-    .from("enrollments")
-    .select("cohort_id")
-    .eq("user_id", user.id)
-    .eq("status", "active")
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  const cohortId = enrollment?.cohort_id ?? null;
-  if (!cohortId) {
-    return NextResponse.json(emptyLessonResponse, { status: 404 });
-  }
-
-  const { data: primaryLink } = await supabase
-    .from("cohort_courses")
-    .select("course_id")
-    .eq("cohort_id", cohortId)
-    .eq("is_primary", true)
-    .limit(1)
-    .maybeSingle();
-
-  let courseId = primaryLink?.course_id ?? null;
-  if (!courseId) {
-    const { data: first } = await supabase
-      .from("cohort_courses")
-      .select("course_id")
-      .eq("cohort_id", cohortId)
-      .limit(1)
-      .maybeSingle();
-    courseId = first?.course_id ?? null;
-  }
-
-  if (!courseId) {
-    return NextResponse.json(emptyLessonResponse, { status: 404 });
-  }
-
-  const { data: lesson, error: lessonError } = await supabase
-    .from("lessons")
-    .select("id, title, summary, content, video_embed_url, estimated_minutes, module_id, order_index, source_community")
-    .eq("id", lessonId)
-    .eq("status", "published")
-    .single();
-
-  if (lessonError || !lesson) {
-    return NextResponse.json(emptyLessonResponse, { status: 404 });
-  }
-
-  const { data: mod } = await supabase
-    .from("modules")
-    .select("course_id")
-    .eq("id", lesson.module_id)
-    .single();
-
-  if (!mod || mod.course_id !== courseId) {
-    return NextResponse.json(emptyLessonResponse, { status: 404 });
-  }
-
-  const { data: mods } = await supabase
-    .from("modules")
-    .select("id, title, order_index")
-    .eq("course_id", courseId)
-    .eq("status", "published")
-    .order("order_index", { ascending: true });
-
-  const { data: allLessons } = await supabase
-    .from("lessons")
-    .select("id, module_id, order_index")
-    .in("module_id", (mods ?? []).map((m) => m.id))
-    .eq("status", "published")
-    .order("order_index", { ascending: true });
-
-  const ordered = (allLessons ?? []).sort((a, b) => {
-    const ma = mods?.findIndex((m) => m.id === a.module_id) ?? 0;
-    const mb = mods?.findIndex((m) => m.id === b.module_id) ?? 0;
-    if (ma !== mb) return ma - mb;
-    return (a.order_index ?? 0) - (b.order_index ?? 0);
-  });
-
-  const idx = ordered.findIndex((l) => l.id === lessonId);
-  const prevLessonId = idx > 0 ? ordered[idx - 1].id : null;
-  const nextLessonId = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1].id : null;
-  const sortedMods = (mods ?? []).sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0));
-  const moduleIndex = sortedMods.findIndex((m) => m.id === lesson.module_id);
-  const moduleContext = moduleIndex >= 0 && sortedMods[moduleIndex]
-    ? {
-        id: sortedMods[moduleIndex].id,
-        title: (sortedMods[moduleIndex] as { title?: string }).title ?? "",
-        index: moduleIndex + 1,
-        totalModules: sortedMods.length,
-      }
-    : null;
-
-  const lessonIndex = idx >= 0 ? idx + 1 : 0;
-  return NextResponse.json({
-    lesson: {
-      id: lesson.id,
-      title: lesson.title,
-      summary: lesson.summary ?? "",
-      content: lesson.content ?? null,
-      video_embed_url: lesson.video_embed_url ?? null,
-      estimated_minutes: lesson.estimated_minutes ?? null,
-      module_id: lesson.module_id,
-      moduleId: lesson.module_id,
-      order_index: lesson.order_index ?? 0,
-      position: lesson.order_index ?? 0,
-      source_community: (lesson as { source_community?: boolean }).source_community ?? false,
-    },
-    courseId,
-    module: moduleContext,
-    prevLessonId,
-    nextLessonId,
-    totalLessons: ordered.length,
-    lessonIndex,
-    notFound: false,
-  });
+  return NextResponse.json({ error: "No autorizado" }, { status: 401 });
 }

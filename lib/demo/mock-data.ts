@@ -1,6 +1,6 @@
 /**
- * Mocks de Supabase para NEXT_PUBLIC_DEMO_MODE=true.
- * No se realizan llamadas reales a Supabase.
+ * Datos demo y mocks sin Supabase (Precisar — Firebase only).
+ * Equivale al contenido útil de lib/supabase/demo-mock.ts.
  */
 
 import {
@@ -18,7 +18,6 @@ export const DEMO_USER = {
   created_at: new Date().toISOString(),
 } as const;
 
-/** Nombre para saludo en UI (demo). */
 export const DEMO_USER_DISPLAY_NAME = "Maria Flores";
 
 const DEMO_COURSE = {
@@ -27,8 +26,10 @@ const DEMO_COURSE = {
   description: IA_VIDA_DIARIA_DEMO_COURSE.description,
   status: "published" as const,
 };
+
 export const DEMO_MODULES = IA_VIDA_DIARIA_DEMO_MODULES;
 export const DEMO_LESSONS = IA_VIDA_DIARIA_DEMO_LESSONS;
+
 const DEMO_SESSION = {
   id: "demo-session-1",
   cohort_id: "demo-cohort",
@@ -36,6 +37,7 @@ const DEMO_SESSION = {
   scheduled_at: new Date(Date.now() + 86400000).toISOString(),
   meeting_url: "https://zoom.us/j/demo",
 };
+
 const DEMO_TASK = {
   id: "demo-task-1",
   title: "Entrega: Ejercicio práctico del Módulo 1",
@@ -44,9 +46,24 @@ const DEMO_TASK = {
   cohort_id: "demo-cohort",
   instructions: "Completa el ejercicio y sube tu evidencia según las instrucciones.",
 };
+
 const DEMO_POSTS = [
-  { id: "demo-p1", title: "Bienvenida al grupo", body: "Hola a todos, bienvenidos al curso. Aquí podéis compartir dudas y recursos. ¡Nos vemos en la primera sesión!", pinned: true, created_at: new Date().toISOString(), user_id: "demo-user-id" },
-  { id: "demo-p2", title: "Duda sobre la tarea del Módulo 1", body: "¿Alguien ya entregó el ejercicio? Me gustaría contrastar criterios antes de enviar.", pinned: false, created_at: new Date().toISOString(), user_id: "demo-user-id" },
+  {
+    id: "demo-p1",
+    title: "Bienvenida al grupo",
+    body: "Hola a todos, bienvenidos al curso. Aquí podéis compartir dudas y recursos. ¡Nos vemos en la primera sesión!",
+    pinned: true,
+    created_at: new Date().toISOString(),
+    user_id: "demo-user-id",
+  },
+  {
+    id: "demo-p2",
+    title: "Duda sobre la tarea del Módulo 1",
+    body: "¿Alguien ya entregó el ejercicio? Me gustaría contrastar criterios antes de enviar.",
+    pinned: false,
+    created_at: new Date().toISOString(),
+    user_id: "demo-user-id",
+  },
 ];
 
 function emptyData() {
@@ -57,7 +74,7 @@ function singleRow<T>(row: T) {
   return Promise.resolve({ data: row, error: null });
 }
 
-/** Mock para uso en servidor (API routes). */
+/** Mock mínimo para APIs que aún encadenan estilo Supabase en demo (legacy). */
 export function createDemoServerMock() {
   return {
     auth: {
@@ -83,7 +100,6 @@ export function createDemoServerMock() {
   };
 }
 
-/** Mock para uso en cliente (React). */
 export function createDemoBrowserMock() {
   const auth = {
     getUser: () => Promise.resolve({ data: { user: DEMO_USER }, error: null }),
@@ -128,9 +144,8 @@ export function createDemoBrowserMock() {
 }
 
 export const DEMO_COURSE_ID = DEMO_COURSE.id;
-export const DEMO_NEXT_LESSON = DEMO_LESSONS[0]; /* siguiente lección para "Continuar" */
+export const DEMO_NEXT_LESSON = DEMO_LESSONS[0];
 
-/** Datos placeholder para respuestas de API en modo demo. */
 export const demoApiData = {
   enrolled: true,
   courses: [DEMO_COURSE],

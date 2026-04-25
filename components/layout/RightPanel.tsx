@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Video, BookOpen, MessageCircle, ChevronRight } from "lucide-react";
-import { demoApiData } from "@/lib/supabase/demo-mock";
+import { demoApiData } from "@/lib/demo/mock-data";
 
 interface Session {
   id: string;

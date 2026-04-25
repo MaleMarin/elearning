@@ -63,7 +63,7 @@ export function getSuperadminEmail(): string | null {
 
 /** URL de la app (solo lectura). Default seguro. */
 export function getAppUrl(): string {
-  const u = env("APP_URL") ?? env("NEXT_PUBLIC_SITE_URL");
+  const u = env("NEXT_PUBLIC_APP_URL") ?? env("APP_URL") ?? env("NEXT_PUBLIC_SITE_URL");
   if (u && u !== "") return u.replace(/\/$/, "");
   if (env("VERCEL_URL")) return `https://${env("VERCEL_URL")}`;
   return "http://localhost:3000";

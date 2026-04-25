@@ -1,48 +1,44 @@
-import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+/**
+ * Hilos del asistente en Firestore (Precisar — sin Supabase).
+ * Colección: assistant_threads/{threadId} con subcolección messages.
+ */
+
+import { FieldValue } from "firebase-admin/firestore";
+import { getFirebaseAdminFirestore } from "@/lib/firebase/admin";
 import type { AssistantMode } from "@/lib/types/database";
+
+const db = () => getFirebaseAdminFirestore();
+const THREADS = "assistant_threads";
+const MESSAGES = "messages";
 
 export async function getOrCreateThread(
   mode: AssistantMode,
   userId: string,
   options: { cohortId?: string | null; courseId?: string | null } = {}
-) {
-  const supabase = await createServerSupabaseClient();
-  const { data: existing } = await supabase
-    .from("assistant_threads")
-    .select("id")
-    .eq("mode", mode)
-    .eq("user_id", userId)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (existing) return existing.id;
-
-  const { data: created, error } = await supabase
-    .from("assistant_threads")
-    .insert({
-      mode,
-      user_id: userId,
-      cohort_id: options.cohortId ?? null,
-      course_id: options.courseId ?? null,
-    })
-    .select("id")
-    .single();
-
-  if (error) throw new Error(error.message);
-  return created.id;
+): Promise<string> {
+  const col = db().collection(THREADS);
+  const id = `${userId}_${mode}`;
+  const ref = col.doc(id);
+  const snap = await ref.get();
+  if (snap.exists) return id;
+  await ref.set({
+    user_id: userId,
+    mode,
+    cohort_id: options.cohortId ?? null,
+    course_id: options.courseId ?? null,
+    created_at: FieldValue.serverTimestamp(),
+  });
+  return id;
 }
 
 export async function getThreadMessages(threadId: string) {
-  const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase
-    .from("assistant_messages")
-    .select("id, role, content, metadata, created_at")
-    .eq("thread_id", threadId)
-    .order("created_at", { ascending: true });
-  if (error) throw new Error(error.message);
-  return data ?? [];
+  const snap = await db()
+    .collection(THREADS)
+    .doc(threadId)
+    .collection(MESSAGES)
+    .orderBy("created_at", "asc")
+    .get();
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
 export async function addMessage(
@@ -51,30 +47,16 @@ export async function addMessage(
   content: string,
   metadata: Record<string, unknown> = {}
 ) {
-  const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase
-    .from("assistant_messages")
-    .insert({ thread_id: threadId, role, content, metadata })
-    .select("id, created_at")
-    .single();
-  if (error) throw new Error(error.message);
-  return data;
-}
-
-export async function createNotification(
-  userId: string,
-  type: string,
-  title: string,
-  body: string,
-  link: string | null = null
-) {
-  const admin = createAdminClient();
-  const { error } = await admin.from("notifications").insert({
-    user_id: userId,
-    type,
-    title,
-    body,
-    link,
-  });
-  if (error) throw new Error(error.message);
+  const ref = await db()
+    .collection(THREADS)
+    .doc(threadId)
+    .collection(MESSAGES)
+    .add({
+      role,
+      content,
+      metadata,
+      created_at: FieldValue.serverTimestamp(),
+    });
+  const doc = await ref.get();
+  return { id: doc.id, created_at: doc.data()?.created_at };
 }

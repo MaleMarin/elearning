@@ -8,7 +8,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getFirebaseAdminAuth } from "@/lib/firebase/admin";
 import { getFirebaseAdminFirestore } from "@/lib/firebase/admin";
 import { PRECISAR_SESSION_COOKIE, verifyDemoSessionCookie, isDemoCookieValue } from "@/lib/auth/session-cookie";
-import { DEMO_USER_DISPLAY_NAME } from "@/lib/supabase/demo-mock";
+import { DEMO_USER_DISPLAY_NAME } from "@/lib/demo/mock-data";
 
 export const dynamic = "force-dynamic";
 
