@@ -6,12 +6,12 @@
 
 import xapi, { isXAPIEnabled } from "./client";
 
-const ACTIVITY_BASE = "https://politicadigital.gob.mx/elearning/";
+const ACTIVITY_BASE = "https://precisar.net/elearning/";
 
 function agent(userId: string): { objectType: "Agent"; account: { homePage: string; name: string }; name?: string } {
   return {
     objectType: "Agent",
-    account: { homePage: "https://politicadigital.gob.mx/", name: userId },
+    account: { homePage: "https://precisar.net/", name: userId },
     name: userId,
   };
 }
@@ -79,7 +79,7 @@ export function trackVideoPaused(userId: string, lessonId: string, secondsPaused
     actor: agent(userId),
     verb: { id: "https://w3id.org/xapi/dod-isd/verbs/paused", display: { "es": "pausó" } },
     object: activity(`lesson/${lessonId}/video`, `Video lección ${lessonId}`),
-    result: { extensions: { "https://politicadigital.gob.mx/expapi/seconds": secondsPaused } },
+    result: { extensions: { "https://precisar.net/expapi/seconds": secondsPaused } },
   });
 }
 
@@ -100,7 +100,7 @@ export function trackModuleAbandoned(userId: string, moduleId: string, progressP
     object: activity(`module/${moduleId}`, `Módulo ${moduleId}`),
     result: {
       score: { scaled: progressPercent / 100, raw: progressPercent, min: 0, max: 100 },
-      extensions: { "https://politicadigital.gob.mx/expapi/progress_percent": progressPercent },
+      extensions: { "https://precisar.net/expapi/progress_percent": progressPercent },
     },
   });
 }

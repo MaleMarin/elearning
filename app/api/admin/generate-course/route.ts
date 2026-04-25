@@ -47,13 +47,13 @@ export interface GeneratedCourseStructure {
 
 const DEMO_STRUCTURE: GeneratedCourseStructure = {
   name: "Introducción — Precisar",
-  description: "Curso para comprender los fundamentos de la política digital y la transformación en el sector público.",
+  description: "Curso para comprender los fundamentos de la alfabetización digital y la transformación en el sector público.",
   modules: [
     { title: "Fundamentos", objective: "Al finalizar el participante comprenderá los conceptos básicos.", bloom: "Comprender" },
     { title: "Herramientas", objective: "El participante aplicará herramientas de diagnóstico.", bloom: "Aplicar" },
   ],
   lessons: [
-    { moduleIndex: 0, title: "¿Qué es política digital?", type: "lectura" },
+    { moduleIndex: 0, title: "¿Qué es alfabetización digital?", type: "lectura" },
     { moduleIndex: 0, title: "Caso de estudio", type: "video" },
     { moduleIndex: 1, title: "Matriz de madurez", type: "lectura" },
   ],

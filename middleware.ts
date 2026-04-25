@@ -10,7 +10,7 @@ export const config = {
 };
 
 /** Subdominios que no se tratan como tenant (dominio principal). */
-const MAIN_HOSTS = ["www", "politicadigital", "app", "precisar", "elearningpd"];
+const MAIN_HOSTS = ["www", "app", "precisar", "elearning"];
 
 function getTenantIdFromHost(request: NextRequest): string | null {
   const host = request.headers.get("host") ?? "";

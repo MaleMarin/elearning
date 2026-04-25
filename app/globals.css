@@ -28,19 +28,19 @@
 
 :root {
   /* Colores Precisar */
-  --color-base: #0A0C12;
+  --color-base: #F0F2F5;
   --color-azul: #023661;
   --color-naranja: #DB5227;
   --color-blanco: #FFFFFF;
   --color-crema: #F5F0E8;
 
   /* Neumorfismo → editorial oscuro */
-  --neu-bg: #0A0C12;
-  --neu-bg-dark: #05060a;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-2: rgba(255, 255, 255, 0.08);
-  --surface-border: rgba(255, 255, 255, 0.08);
-  --surface-hover: rgba(219, 82, 39, 0.1);
+  --neu-bg: #F0F2F5;
+  --neu-bg-dark: #E6EAF0;
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-2: rgba(255, 255, 255, 0.92);
+  --surface-border: rgba(20, 40, 212, 0.12);
+  --surface-hover: rgba(20, 40, 212, 0.08);
   --curso-3: #1B6B3A;
   --curso-4: #7B2D8B;
   --curso-5: #B85C00;
@@ -70,10 +70,10 @@
   --r-pill: 50px;
 
   /* Sombras (oscuro) */
-  --neu-shadow-out: 8px 8px 22px rgba(0, 0, 0, 0.45), -4px -4px 16px rgba(255, 255, 255, 0.03);
-  --neu-shadow-out-sm: 4px 4px 12px rgba(0, 0, 0, 0.4), -2px -2px 8px rgba(255, 255, 255, 0.02);
-  --neu-shadow-in: inset 3px 3px 10px rgba(0, 0, 0, 0.45), inset -2px -2px 8px rgba(255, 255, 255, 0.04);
-  --neu-shadow-in-sm: inset 2px 2px 6px rgba(0, 0, 0, 0.4), inset -2px -2px 6px rgba(255, 255, 255, 0.04);
+  --neu-shadow-out: 8px 8px 18px rgba(174, 183, 194, 0.65), -8px -8px 18px rgba(255, 255, 255, 0.92);
+  --neu-shadow-out-sm: 4px 4px 10px rgba(174, 183, 194, 0.6), -4px -4px 10px rgba(255, 255, 255, 0.9);
+  --neu-shadow-in: inset 4px 4px 10px rgba(174, 183, 194, 0.55), inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+  --neu-shadow-in-sm: inset 2px 2px 6px rgba(174, 183, 194, 0.5), inset -2px -2px 6px rgba(255, 255, 255, 0.82);
   --neu-glow: var(--neu-shadow-out);
   --neu-glow-acento: 0 0 20px rgba(219, 82, 39, 0.25);
 
@@ -86,9 +86,9 @@
   --acento-dark: #b8431f;
   --acento-glow: rgba(219, 82, 39, 0.35);
 
-  --texto: var(--color-crema);
-  --texto-sub: rgba(245, 240, 232, 0.72);
-  --texto-hint: rgba(245, 240, 232, 0.45);
+  --texto: #0A1628;
+  --texto-sub: rgba(10, 22, 40, 0.72);
+  --texto-hint: rgba(10, 22, 40, 0.45);
 
   --primary: var(--color-azul);
   --primary-hover: var(--azul-mid);
@@ -101,8 +101,8 @@
   --surface-soft: rgba(255, 255, 255, 0.06);
   --ink: var(--color-crema);
   --muted: var(--texto-sub);
-  --line: rgba(255, 255, 255, 0.1);
-  --line-subtle: rgba(255, 255, 255, 0.06);
+  --line: rgba(20, 40, 212, 0.16);
+  --line-subtle: rgba(20, 40, 212, 0.08);
   --coral: #f87171;
   --coral-soft: rgba(248, 113, 113, 0.12);
   --coral-hover: #ef4444;
@@ -111,7 +111,7 @@
   --sidebar-bg: var(--color-azul);
   --sidebar-border: rgba(255, 255, 255, 0.08);
   --neutral-soft: rgba(255, 255, 255, 0.04);
-  --overlay: rgba(0, 0, 0, 0.55);
+  --overlay: rgba(10, 22, 40, 0.35);
   --overlay-light: rgba(255, 255, 255, 0.06);
   --cream: var(--color-crema);
   --cream-dark: #e8e0d4;
@@ -138,34 +138,34 @@
   --focus-ring: 0 0 0 3px rgba(219, 82, 39, 0.45);
   --focus-ring-offset: 2px;
 
-  --sombra-dark: rgba(0, 0, 0, 0.45);
-  --sombra-light: rgba(255, 255, 255, 0.06);
-  --texto-principal: var(--color-crema);
-  --texto-secundario: rgba(245, 240, 232, 0.72);
-  --texto-muted: rgba(245, 240, 232, 0.5);
+  --sombra-dark: rgba(174, 183, 194, 0.65);
+  --sombra-light: rgba(255, 255, 255, 0.92);
+  --texto-principal: #0A1628;
+  --texto-secundario: rgba(10, 22, 40, 0.72);
+  --texto-muted: rgba(10, 22, 40, 0.5);
 }
 
 /* Modo oscuro — data-theme="dark" (toggle desde la app) */
 [data-theme="dark"] {
-  --bg: #1a1d2e;
-  --sombra-dark: #141624;
-  --sombra-light: #20243a;
-  --texto-principal: #e8eaf0;
-  --texto-secundario: #a0aec0;
-  --texto-muted: #6b7280;
-  --neu-bg: #1a1d2e;
-  --neu-shadow-out: 6px 6px 14px #141624, -6px -6px 14px #20243a;
-  --neu-shadow-out-sm: 4px 4px 10px #141624, -4px -4px 10px #20243a;
-  --neu-shadow-in: inset 3px 3px 8px #141624, inset -3px -3px 8px #20243a;
-  --neu-shadow-in-sm: inset 2px 2px 6px #141624, inset -2px -2px 6px #20243a;
-  --texto: #e8eaf0;
-  --texto-sub: #a0aec0;
-  --ink: #e8eaf0;
-  --muted: #6b7280;
-  --surface: #1a1d2e;
-  --surface-soft: #1e2235;
-  --card: #1a1d2e;
-  --ink-muted: #6b7280;
+  --bg: #f0f2f5;
+  --sombra-dark: rgba(174, 183, 194, 0.65);
+  --sombra-light: rgba(255, 255, 255, 0.92);
+  --texto-principal: #0a1628;
+  --texto-secundario: rgba(10, 22, 40, 0.72);
+  --texto-muted: rgba(10, 22, 40, 0.5);
+  --neu-bg: #f0f2f5;
+  --neu-shadow-out: 8px 8px 18px rgba(174, 183, 194, 0.65), -8px -8px 18px rgba(255, 255, 255, 0.92);
+  --neu-shadow-out-sm: 4px 4px 10px rgba(174, 183, 194, 0.6), -4px -4px 10px rgba(255, 255, 255, 0.9);
+  --neu-shadow-in: inset 4px 4px 10px rgba(174, 183, 194, 0.55), inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+  --neu-shadow-in-sm: inset 2px 2px 6px rgba(174, 183, 194, 0.5), inset -2px -2px 6px rgba(255, 255, 255, 0.82);
+  --texto: #0a1628;
+  --texto-sub: rgba(10, 22, 40, 0.72);
+  --ink: #0a1628;
+  --muted: rgba(10, 22, 40, 0.5);
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-soft: rgba(255, 255, 255, 0.92);
+  --card: rgba(255, 255, 255, 0.75);
+  --ink-muted: rgba(10, 22, 40, 0.5);
 }
 
 /* ---------- Fondo global — usa variables para respetar tema ---------- */
@@ -210,20 +210,20 @@ html.dark body,
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --neu-bg: #1a1f2e;
+    --neu-bg: #f0f2f5;
     --neu-shadow-out:
-      8px 8px 16px rgba(0, 0, 0, 0.5),
-      -8px -8px 16px rgba(255, 255, 255, 0.03);
+      8px 8px 18px rgba(174, 183, 194, 0.65),
+      -8px -8px 18px rgba(255, 255, 255, 0.92);
     --neu-shadow-in:
-      inset 4px 4px 8px rgba(0, 0, 0, 0.4),
-      inset -4px -4px 8px rgba(255, 255, 255, 0.03);
-    --texto: #e2e8f0;
-    --texto-sub: #94a3b8;
-    --ink: #e2e8f0;
-    --muted: #94a3b8;
-    --bg: #1a1f2e;
-    --surface: #1a1f2e;
-    --surface-soft: #1a1f2e;
+      inset 4px 4px 10px rgba(174, 183, 194, 0.55),
+      inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+    --texto: #0a1628;
+    --texto-sub: rgba(10, 22, 40, 0.72);
+    --ink: #0a1628;
+    --muted: rgba(10, 22, 40, 0.5);
+    --bg: #f0f2f5;
+    --surface: rgba(255, 255, 255, 0.75);
+    --surface-soft: rgba(255, 255, 255, 0.92);
   }
 }
 

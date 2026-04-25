@@ -3,7 +3,7 @@ import { getFirebaseAdminFirestore } from "@/lib/firebase/admin";
 
 const vapidPublic = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const vapidPrivate = process.env.VAPID_PRIVATE_KEY;
-const vapidEmail = process.env.VAPID_EMAIL ?? "mailto:admin@politicadigital.gob.mx";
+const vapidEmail = process.env.VAPID_EMAIL ?? "mailto:admin@precisar.net";
 
 if (vapidPublic && vapidPrivate) {
   webpush.setVapidDetails(vapidEmail, vapidPublic, vapidPrivate);

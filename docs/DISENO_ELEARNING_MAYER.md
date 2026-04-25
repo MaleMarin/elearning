@@ -1,6 +1,6 @@
 # Diseño instruccional y reducción de carga cognitiva
 
-Este documento resume cómo la plataforma aplica principios de la **Teoría Cognitiva del Aprendizaje Multimodal** (Richard Mayer) y buenas prácticas de UX para reducir la carga cognitiva y mejorar la retención en cursos de política digital y certificaciones profesionales.
+Este documento resume cómo la plataforma aplica principios de la **Teoría Cognitiva del Aprendizaje Multimodal** (Richard Mayer) y buenas prácticas de UX para reducir la carga cognitiva y mejorar la retención en cursos de alfabetización digital y certificaciones profesionales.
 
 ---
 

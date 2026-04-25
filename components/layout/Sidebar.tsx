@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -226,22 +225,26 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
           boxSizing: "border-box",
         }}
       >
-        <Image
-          src="/logo-precisar.png"
-          alt="Precisar Aprende"
-          width={200}
-          height={64}
-          priority
+        <div
           style={{
-            objectFit: "contain",
-            objectPosition: "left center",
+            width: collapsed ? 36 : 44,
             height: collapsed ? 36 : 44,
-            width: "auto",
-            maxWidth: collapsed ? 42 : 168,
+            borderRadius: 12,
+            background: "rgba(255,255,255,0.14)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "#FFFFFF",
+            fontFamily: "var(--font-ui), sans-serif",
+            fontWeight: 700,
+            fontSize: collapsed ? 12 : 14,
+            letterSpacing: "0.04em",
             flexShrink: 0,
-            filter: "brightness(0) invert(1)",
           }}
-        />
+          aria-hidden
+        >
+          PA
+        </div>
       </Link>
       {!collapsed && (
         <div style={{ paddingLeft: 16, marginTop: -10, marginBottom: 12 }}>

@@ -186,7 +186,7 @@ export default function SuperadminTenantsPage() {
       )}
 
       <p className="mt-6 text-sm text-[var(--ink-muted)]">
-        En Vercel Pro configura el dominio wildcard <code className="bg-[var(--surface-soft)] px-1 rounded">*.politicadigital.gob.mx</code> para que cada subdominio resuelva a esta app.
+        En Vercel Pro configura el dominio wildcard <code className="bg-[var(--surface-soft)] px-1 rounded">*.precisar.net</code> para que cada subdominio resuelva a esta app.
       </p>
     </div>
   );

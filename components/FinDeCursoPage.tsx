@@ -20,7 +20,7 @@ export interface FinDeCursoPageProps {
   cartaFecha?: string;
   idCert?: string;
   grupo?: string;
-  /** URL base para verificación (ej. https://politicadigital.gob.mx o origin). */
+  /** URL base para verificación pública o origin local. */
   verifyUrl?: string;
 }
 
@@ -207,7 +207,7 @@ export default function FinDeCursoPage({
             </div>
             <div>
               <span className="fc-logo-name">Precisar</span>
-              <span className="fc-logo-sub">Innovación Pública · México</span>
+              <span className="fc-logo-sub">Aprende con criterio</span>
             </div>
           </div>
           <div className="fc-badge-pill">★ Programa completado · Grupo {grupo}</div>

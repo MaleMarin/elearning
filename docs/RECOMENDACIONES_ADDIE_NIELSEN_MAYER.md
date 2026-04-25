@@ -1,6 +1,6 @@
 # Revisión: recomendaciones ADDIE, Nielsen, Mayer y Kirkpatrick
 
-Este documento cruza las metodologías de diseño instruccional y UX con lo implementado en la plataforma e-learning (cursos tipo certificación / ciberseguridad / política digital).
+Este documento cruza las metodologías de diseño instruccional y UX con lo implementado en la plataforma e-learning (cursos tipo certificación / ciberseguridad / alfabetización digital).
 
 ---
 

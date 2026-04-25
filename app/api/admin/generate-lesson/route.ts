@@ -54,14 +54,14 @@ function parseGeneratedJson(text: string): GeneratedLesson {
 }
 
 const DEMO_LESSON: GeneratedLesson = {
-  title: "Introducción a la política digital",
-  objective: "Comprender los conceptos básicos de política digital (Bloom: comprender).",
+  title: "Introducción a la alfabetización digital",
+  objective: "Comprender los conceptos básicos de alfabetización digital (Bloom: comprender).",
   blocks: [
-    { heading: "¿Qué es la política digital?", body: "La política digital se refiere al uso de tecnologías y datos en el diseño e implementación de políticas públicas." },
+    { heading: "¿Qué es la alfabetización digital?", body: "La alfabetización digital se refiere al uso crítico de tecnologías y datos para tomar decisiones informadas." },
     { heading: "Beneficios", body: "Mayor eficiencia, transparencia y participación ciudadana." },
   ],
   quiz: [
-    { question: "¿Qué es la política digital?", correctAnswer: "Uso de tecnologías en políticas públicas", wrongOptions: ["Solo redes sociales", "Solo gobierno electrónico", "Solo datos abiertos"], explanation: "Incluye tecnologías, datos y diseño de políticas." },
+    { question: "¿Qué es la alfabetización digital?", correctAnswer: "Uso crítico de tecnologías y datos para decidir mejor", wrongOptions: ["Solo redes sociales", "Solo gobierno electrónico", "Solo datos abiertos"], explanation: "Incluye habilidades para evaluar información y contexto digital." },
   ],
 };
 

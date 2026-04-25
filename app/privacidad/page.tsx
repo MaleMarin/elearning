@@ -60,7 +60,7 @@ export default function PrivacidadPage() {
         {
           titulo: "5. Derechos ARCO",
           contenido:
-            "Tiene derecho a Acceder, Rectificar, Cancelar y Oponerse al tratamiento de sus datos. Para ejercerlos, contacte: privacidad@politicadigital.mx con su nombre, datos de contacto y descripción de su solicitud.",
+            "Tiene derecho a Acceder, Rectificar, Cancelar y Oponerse al tratamiento de sus datos. Para ejercerlos, contacte: privacidad@precisar.net con su nombre, datos de contacto y descripción de su solicitud.",
         },
         {
           titulo: "6. Datos sensibles",
@@ -74,7 +74,7 @@ export default function PrivacidadPage() {
         },
         {
           titulo: "8. Contacto",
-          contenido: "Para cualquier consulta: privacidad@politicadigital.mx",
+          contenido: "Para cualquier consulta: privacidad@precisar.net",
         },
       ].map((section, i) => (
         <div

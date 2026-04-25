@@ -356,7 +356,7 @@ function LoginPageContent() {
               ¿Primera vez aquí?
             </h2>
             <p style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", textAlign: "center", margin: 0, maxWidth: 280, lineHeight: 1.5 }}>
-              E-learning Precisar: formación clara en política digital, datos e innovación para equipos públicos en México.
+              E-learning Precisar: formación clara en alfabetización digital, verificación y pensamiento crítico para equipos públicos.
             </p>
             <Link
               href="/registro"

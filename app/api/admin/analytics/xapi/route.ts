@@ -8,12 +8,12 @@ import xapi, { isXAPIEnabled } from "@/lib/xapi/client";
 
 export const dynamic = "force-dynamic";
 
-const ACTIVITY_BASE = "https://politicadigital.gob.mx/elearning/";
+const ACTIVITY_BASE = "https://precisar.net/elearning/";
 const VERB_EXPERIENCED = "http://adlnet.gov/expapi/verbs/experienced";
 const VERB_COMPLETED = "http://adlnet.gov/expapi/verbs/completed";
 const VERB_ANSWERED = "http://adlnet.gov/expapi/verbs/answered";
 const VERB_PAUSED = "https://w3id.org/xapi/dod-isd/verbs/paused";
-const EXT_SECONDS = "https://politicadigital.gob.mx/expapi/seconds";
+const EXT_SECONDS = "https://precisar.net/expapi/seconds";
 
 async function fetchStatements(verb: string, limit = 500): Promise<import("@xapi/xapi").Statement[]> {
   if (!xapi) return [];

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { BookOpen, LayoutDashboard, LogOut, Users } from "lucide-react";
 
@@ -40,14 +39,13 @@ export function AdminSidebar() {
           className="flex items-center justify-start w-full no-underline hover:opacity-90 transition-opacity"
           aria-label="Admin — Precisar"
         >
-          <Image
-            src="/logo-precisar.png"
-            alt="Precisar"
-            width={180}
-            height={50}
-            className="h-10 w-auto max-w-[180px] object-contain object-left brightness-0 invert opacity-95"
-            priority
-          />
+          <div
+            className="h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold tracking-wide"
+            style={{ background: "rgba(255,255,255,0.14)" }}
+            aria-hidden
+          >
+            PA
+          </div>
         </Link>
         <span className="text-xs font-medium text-white/70 tracking-wide mt-1">Panel Precisar</span>
       </div>
