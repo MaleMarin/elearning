@@ -15,6 +15,7 @@ const BY_ID_COLL = "certificate_by_id";
 const STORAGE_PREFIX = "certificados";
 
 export interface CertificateRecord {
+  courseId?: string;
   idCert: string;
   nombre: string;
   curso: string;
@@ -45,6 +46,7 @@ export async function getCertificate(userId: string, courseId: string): Promise<
   if (!snap.exists) return null;
   const d = snap.data() as Record<string, unknown>;
   return {
+    courseId,
     idCert: d.idCert as string,
     nombre: d.nombre as string,
     curso: d.curso as string,
@@ -75,6 +77,7 @@ export async function getCertificatesForUser(userId: string): Promise<Certificat
   return snap.docs.map((doc) => {
     const d = doc.data() as Record<string, unknown>;
     return {
+      courseId: doc.id,
       idCert: d.idCert as string,
       nombre: d.nombre as string,
       curso: d.curso as string,

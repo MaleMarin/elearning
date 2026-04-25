@@ -24,6 +24,8 @@ export function DecisionFinal({ courseId, moduleId, onComplete }: DecisionFinalP
   const [proxima, setProxima] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [alreadyCertified, setAlreadyCertified] = useState(false);
+  const [verifyUrl, setVerifyUrl] = useState<string | null>(null);
 
   useEffect(() => {
     fetch(
@@ -42,6 +44,19 @@ export function DecisionFinal({ courseId, moduleId, onComplete }: DecisionFinalP
       })
       .catch(() => {});
   }, [courseId, moduleId]);
+
+  useEffect(() => {
+    fetch("/api/certificates", { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { certificates?: Array<{ course_id?: string | null; verifyUrl?: string }> } | null) => {
+        const cert = d?.certificates?.find((c) => c.course_id === courseId);
+        if (cert) {
+          setAlreadyCertified(true);
+          setVerifyUrl(cert.verifyUrl ?? null);
+        }
+      })
+      .catch(() => {});
+  }, [courseId]);
 
   const canComplete = useMemo(
     () => Boolean(decisionFinal && porque.trim().length >= 8 && proxima.trim().length >= 8),
@@ -72,6 +87,7 @@ export function DecisionFinal({ courseId, moduleId, onComplete }: DecisionFinalP
       if (!res.ok) return;
       setSaved(true);
       onComplete?.();
+      window.location.href = `/curso/quiz/quiz-${courseId}`;
     } finally {
       setSaving(false);
     }
@@ -141,16 +157,30 @@ export function DecisionFinal({ courseId, moduleId, onComplete }: DecisionFinalP
           className="min-h-[56px] rounded-[var(--radius-sm)] px-4 text-sm font-bold text-white disabled:opacity-50"
           style={{ background: "var(--color-naranja)" }}
         >
-          {saving ? "Guardando..." : "Completar módulo"}
+          {saving ? "Guardando..." : "Completar módulo y continuar al quiz"}
         </button>
         <Link
-          href="/curso/quiz/quiz-antes-de-compartir"
+          href={`/curso/quiz/quiz-${courseId}`}
           className="min-h-[56px] rounded-[var(--radius-sm)] border border-[var(--surface-border)] px-4 py-4 text-sm font-bold text-[var(--color-crema)]"
         >
           Ir a autoevaluación final
         </Link>
         {saved && <span className="text-sm text-[var(--texto-secundario)]">Reflexión guardada.</span>}
       </div>
+      {alreadyCertified && (
+        <div className="mt-4 rounded-[var(--radius-sm)] border border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.12)] p-4">
+          <p className="text-sm font-bold text-[#bbf7d0]">Ya completaste este curso.</p>
+          <p className="mt-1 text-sm text-[#dcfce7]">
+            Ya cuentas con un certificado emitido para este curso.
+          </p>
+          <Link
+            href={verifyUrl ?? "/certificado"}
+            className="mt-3 inline-flex min-h-[56px] items-center rounded-[var(--radius-sm)] border border-[rgba(255,255,255,0.25)] px-4 text-sm font-bold text-[var(--color-crema)]"
+          >
+            Ver certificado
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

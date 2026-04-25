@@ -22,6 +22,32 @@ export function CertificadoDownloader({
   storageUrl,
   verifyUrl,
 }: CertificadoDownloaderProps) {
+  const downloadImage = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1600;
+    canvas.height = 1000;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    ctx.fillStyle = "#F5F0E8";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#1f2937";
+    ctx.font = "bold 64px Arial";
+    ctx.fillText("Certificado", 80, 140);
+    ctx.font = "36px Arial";
+    ctx.fillText("Precisar Aprende", 80, 200);
+    ctx.font = "30px Arial";
+    ctx.fillText(`${nombre} completó el curso ${curso}.`, 80, 320);
+    ctx.fillText(`Fecha: ${fecha}`, 80, 390);
+    ctx.fillText(`Calificación: ${calificacion}`, 80, 450);
+    ctx.fillText(`ID: ${idCert}`, 80, 510);
+
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/png");
+    link.download = `certificado-${idCert}.png`;
+    link.click();
+  };
+
   const year = new Date(fecha).getFullYear();
   const month = new Date(fecha).getMonth() + 1;
   const linkedInShare = `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(curso)}&organizationName=Política+Digital&issueYear=${year}&issueMonth=${month}&certUrl=${encodeURIComponent(verifyUrl)}`;
@@ -39,6 +65,13 @@ export function CertificadoDownloader({
             Descargar PDF
           </PrimaryButton>
         )}
+        <button
+          type="button"
+          onClick={downloadImage}
+          className="inline-flex items-center justify-center gap-2 font-medium rounded-full min-h-[48px] px-6 border-2 border-[var(--line)] text-[var(--ink)] hover:border-[var(--primary)]"
+        >
+          Descargar imagen
+        </button>
         <a
           href={verifyUrl}
           target="_blank"

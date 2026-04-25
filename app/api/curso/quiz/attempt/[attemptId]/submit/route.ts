@@ -4,6 +4,10 @@ import { getAuthFromRequest } from "@/lib/firebase/auth-request";
 import * as quizService from "@/lib/services/quiz";
 import { trackQuizAnswered } from "@/lib/xapi/statements";
 import { gradeIaVidaDiariaDemoAnswers, IA_VIDA_DIARIA_QUIZ_ID } from "@/lib/content/ia-vida-diaria";
+import * as certificado from "@/lib/services/certificado";
+import { getAppUrl } from "@/lib/env";
+import { getFirebaseAdminFirestore } from "@/lib/firebase/admin";
+import * as firebaseContent from "@/lib/services/firebase-content";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +66,34 @@ export async function POST(
         : [String(q.correctAnswer)];
       const isCorrect = correctVal.includes(response);
       trackQuizAnswered(auth.uid, q.id, isCorrect, response);
+    }
+
+    if (result.passed) {
+      const attempt = await quizService.getAttempt(auth.uid, attemptId);
+      if (attempt?.quizId) {
+        const quiz = await quizService.getQuiz(attempt.quizId);
+        if (quiz?.courseId) {
+          const profile = await getFirebaseAdminFirestore()
+            .collection("profiles")
+            .doc(auth.uid)
+            .get();
+          const nombre =
+            (profile.data()?.full_name as string | undefined)?.trim() ||
+            "Estudiante";
+          const course = await firebaseContent.getCourse(quiz.courseId).catch(() => null);
+          const curso = (course?.title as string) ?? "Precisar Aprende";
+          await certificado.createCertificate({
+            userId: auth.uid,
+            courseId: quiz.courseId,
+            forzar: false,
+            nombre,
+            curso,
+            calificacion: `${result.score}%`,
+            pdfBuffer: null,
+            appUrl: getAppUrl(),
+          });
+        }
+      }
     }
 
     return NextResponse.json({

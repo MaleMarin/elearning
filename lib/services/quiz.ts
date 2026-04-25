@@ -39,6 +39,13 @@ export interface Quiz {
   moduleId: string | null;
   createdAt: string;
   updatedAt: string;
+  umbral_aprobacion?: number;
+  preguntas?: Array<{
+    id: number;
+    texto: string;
+    opciones: string[];
+    correcta: number;
+  }>;
 }
 
 export interface QuizAttempt {
@@ -128,12 +135,18 @@ export async function getQuiz(quizId: string): Promise<Quiz | null> {
   const doc = await db().collection(QUIZZES).doc(quizId).get();
   if (!doc.exists) return null;
   const x = doc.data()!;
+  const preguntas = (x.preguntas ?? []) as Array<{ id: number; texto: string; opciones: string[]; correcta: number }>;
+  const questionCount = (x.questionCount as number | undefined) ?? preguntas.length ?? 0;
+  const umbral = x.umbral_aprobacion as number | undefined;
+  const computedPassing =
+    (x.passingScore as number | undefined) ??
+    (umbral && questionCount > 0 ? Math.ceil((umbral / questionCount) * 100) : 60);
   return {
     id: doc.id,
     courseId: x.courseId,
     title: x.title,
-    questionCount: x.questionCount ?? 0,
-    passingScore: x.passingScore ?? 60,
+    questionCount,
+    passingScore: computedPassing,
     timeLimit: x.timeLimit ?? 0,
     randomizeQuestions: x.randomizeQuestions !== false,
     randomizeOptions: x.randomizeOptions !== false,
@@ -142,6 +155,8 @@ export async function getQuiz(quizId: string): Promise<Quiz | null> {
     moduleId: x.moduleId ?? null,
     createdAt: x.createdAt ?? "",
     updatedAt: x.updatedAt ?? "",
+    umbral_aprobacion: umbral,
+    preguntas,
   } as Quiz;
 }
 
@@ -214,8 +229,26 @@ export async function startAttempt(userId: string, quizId: string): Promise<{ at
   const filter: { courseId: string; moduleId?: string } = { courseId: quiz.courseId };
   if (quiz.moduleId) filter.moduleId = quiz.moduleId;
   const pool = await listQuestions(filter);
-  if (pool.length < quiz.questionCount) return null;
-  const selected = shuffle(pool).slice(0, quiz.questionCount);
+  let selected: Question[] = [];
+  if (pool.length >= quiz.questionCount) {
+    selected = shuffle(pool).slice(0, quiz.questionCount);
+  } else if (Array.isArray(quiz.preguntas) && quiz.preguntas.length > 0) {
+    selected = quiz.preguntas.map((p) => ({
+      id: `${quiz.id}-p-${p.id}`,
+      courseId: quiz.courseId,
+      moduleId: quiz.moduleId,
+      question: p.texto,
+      type: "multiple_choice",
+      options: p.opciones,
+      correctAnswer: p.opciones[p.correcta] ?? "",
+      explanation: "",
+      difficulty: "easy",
+      tags: ["embedded_quiz"],
+      createdAt: new Date().toISOString(),
+    }));
+  } else {
+    return null;
+  }
   const questionIds = selected.map((q) => q.id);
   const questions = quiz.randomizeOptions
     ? selected.map((q) => ({
@@ -282,6 +315,30 @@ export async function submitAttempt(
     const q = await getQuestion(qid);
     if (q) questions.push(q);
   }
+  if (questions.length === 0 && Array.isArray(quiz.preguntas) && quiz.preguntas.length > 0) {
+    const embeddedMap = new Map(
+      quiz.preguntas.map((p) => [
+        `${quiz.id}-p-${p.id}`,
+        {
+          id: `${quiz.id}-p-${p.id}`,
+          courseId: quiz.courseId,
+          moduleId: quiz.moduleId,
+          question: p.texto,
+          type: "multiple_choice" as const,
+          options: p.opciones,
+          correctAnswer: p.opciones[p.correcta] ?? "",
+          explanation: "",
+          difficulty: "easy" as const,
+          tags: ["embedded_quiz"],
+          createdAt: new Date().toISOString(),
+        },
+      ])
+    );
+    for (const qid of attempt.questionsServed) {
+      const eq = embeddedMap.get(qid);
+      if (eq) questions.push(eq);
+    }
+  }
   let correct = 0;
   for (const q of questions) {
     const userVal = answers[q.id];
@@ -296,7 +353,12 @@ export async function submitAttempt(
     if (match) correct++;
   }
   const score = questions.length ? Math.round((correct / questions.length) * 100) : 0;
-  const passed = score >= quiz.passingScore;
+  const totalQuestions = questions.length || quiz.questionCount || 1;
+  const passingThresholdCount =
+    typeof quiz.umbral_aprobacion === "number"
+      ? quiz.umbral_aprobacion
+      : Math.ceil((quiz.passingScore / 100) * totalQuestions);
+  const passed = correct >= passingThresholdCount;
   const now = new Date().toISOString();
   await attemptDoc.ref.update({
     answers,

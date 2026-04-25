@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
     idCert: c.idCert,
     user_id: auth.uid,
     cohort_id: null,
-    course_id: null,
+    course_id: c.courseId ?? null,
     issued_at: c.createdAt,
     nombre: c.nombre,
     curso: c.curso,

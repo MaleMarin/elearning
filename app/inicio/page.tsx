@@ -11,6 +11,7 @@ import SpacedRepCard from '@/components/learning/SpacedRepCard'
 import InactivityGuard from '@/components/auth/InactivityGuard'
 import { useTheme } from '@/lib/hooks/useTheme'
 import type { DashboardStudentResponse } from '@/lib/types/dashboard-student'
+import { COLORES_CURSO } from '@/lib/cursos/colores'
 
 // ─── Tipos ───────────────────────────────────────────────────────────────────
 type MoodValue = 'bien' | 'regular' | 'dificil' | 'excelente' | null
@@ -54,6 +55,13 @@ interface NotifItem {
   sub: string
   isNew: boolean
   tipo: string
+}
+interface UserCertificate {
+  idCert: string
+  curso: string
+  issued_at: string
+  course_id: string | null
+  verifyUrl?: string
 }
 
 // ─── Escala de tipografía (más grande) ────────────────────────────────────────
@@ -321,6 +329,7 @@ export default function DashboardAlumno() {
   const dateDesktop = today.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '').replace(/\b\w/g, (c) => c.toUpperCase())
   const dateMobile = today.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace(/\./g, '').replace(/\b\w/g, (c) => c.toUpperCase())
   const [dashboardData, setDashboardData] = useState<DashboardStudentResponse | null>(null)
+  const [certificates, setCertificates] = useState<UserCertificate[]>([])
   useEffect(() => {
     const load = () => {
       fetch('/api/dashboard', { credentials: 'include' })
@@ -333,6 +342,15 @@ export default function DashboardAlumno() {
     }
     load()
   }, [pathname])
+
+  useEffect(() => {
+    fetch('/api/certificates', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { certificates?: UserCertificate[] } | null) => {
+        setCertificates(d?.certificates ?? [])
+      })
+      .catch(() => setCertificates([]))
+  }, [])
 
   const lessonItemsForUi = useMemo((): LessonItem[] => {
     const rows = dashboardData?.lessons ?? []
@@ -357,7 +375,7 @@ export default function DashboardAlumno() {
       ...base[0],
       title: dashboardData.allLessonsCompleted ? 'Quiz disponible' : 'Quiz final',
       sub: dashboardData.allLessonsCompleted
-        ? 'Hacé la evaluación breve del curso IA en la vida diaria'
+        ? 'Haz la evaluación breve del curso IA en la vida diaria'
         : 'Se desbloquea al completar las 6 lecciones',
       href: quizHref,
     }
@@ -376,7 +394,7 @@ export default function DashboardAlumno() {
         sub:
           lessonsDone >= lessonsTotal
             ? 'Completaste todas las lecciones del módulo'
-            : `Completá ${Math.max(1, lessonsTotal - lessonsDone)} lección(es) más para el quiz`,
+            : `Completa ${Math.max(1, lessonsTotal - lessonsDone)} lección(es) más para el quiz`,
       }
     }
     if (dashboardData.nextTask) {
@@ -1091,6 +1109,78 @@ export default function DashboardAlumno() {
             Continuar — {dashboardData?.nextLessonTitle ?? 'siguiente paso'}
           </button>
         </div>
+
+        {certificates.length > 0 && (
+          <section
+            style={{
+              background: NM.bg,
+              borderRadius: 20,
+              padding: 24,
+              boxShadow: '6px 6px 14px #c2c8d6, -6px -6px 14px #ffffff',
+            }}
+            aria-label="Cursos completados"
+          >
+            <p
+              style={{
+                fontSize: 12,
+                fontWeight: 700,
+                color: NM.muted,
+                textTransform: 'uppercase',
+                letterSpacing: '2px',
+                fontFamily: "'Space Mono', monospace",
+                marginBottom: 14,
+              }}
+            >
+              Cursos completados
+            </p>
+            <div style={{ display: 'grid', gap: 10 }}>
+              {certificates.map((c) => {
+                const color = c.course_id ? COLORES_CURSO[c.course_id] ?? '#00b87d' : '#00b87d'
+                return (
+                  <div
+                    key={c.idCert}
+                    style={{
+                      borderRadius: 14,
+                      padding: '12px 14px',
+                      background: NM.bg,
+                      boxShadow: '4px 4px 10px #c2c8d6, -4px -4px 10px #ffffff',
+                      borderLeft: `4px solid ${color}`,
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 12,
+                    }}
+                  >
+                    <div>
+                      <p style={{ fontSize: 14, fontWeight: 700, color: NM.text }}>{c.curso}</p>
+                      <p style={{ fontSize: 11, color: NM.muted, fontFamily: "'Space Mono', monospace" }}>
+                        Finalización: {new Date(c.issued_at).toLocaleDateString('es-MX')}
+                      </p>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span
+                        style={{
+                          background: `${color}22`,
+                          color,
+                          border: `1px solid ${color}`,
+                          borderRadius: 999,
+                          padding: '4px 10px',
+                          fontSize: 11,
+                          fontWeight: 700,
+                        }}
+                      >
+                        ✓ Completado
+                      </span>
+                      <Link href={c.verifyUrl ?? `/verificar/${c.idCert}`} style={{ fontSize: 12, fontWeight: 700, color: '#1428d4', textDecoration: 'none' }}>
+                        Ver certificado
+                      </Link>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
         <button
           type="button"
           className="w-full"
