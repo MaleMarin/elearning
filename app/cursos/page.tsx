@@ -11,17 +11,17 @@ export default function CursosPage() {
           className="text-5xl leading-none text-[var(--color-crema)]"
           style={{ fontFamily: "var(--font-display), sans-serif" }}
         >
-          Navegar con Criterio
+          Antes de Compartir
         </h1>
         <p className="mt-2 text-[var(--texto-secundario)]">
-          Alfabetización mediática para el mundo de hoy · 4 semanas · 8 horas
+          Lo que pasa entre que ves algo y lo reenvías · 90 minutos
         </p>
       </header>
 
       <article className="rounded-[var(--radius)] border border-[var(--surface-border)] bg-[var(--surface)] p-6">
         <p className="text-[var(--texto-secundario)] leading-relaxed">
-          Un recorrido práctico para entender cómo circula la información hoy,
-          reconocer señales de desinformación y actuar con criterio propio.
+          Un caso único, de principio a fin: Artemis II. Identificas la emoción inicial, observas señales,
+          aplicas el Kit de Pausa y cierras con una decisión fundamentada.
         </p>
         <div className="mt-5 flex gap-2">
           <Link
@@ -32,7 +32,7 @@ export default function CursosPage() {
             Entrar al curso
           </Link>
           <Link
-            href="/cursos/navegar-con-criterio"
+            href="/cursos/antes-de-compartir"
             className="rounded-[var(--radius-sm)] px-4 py-2 text-sm border border-[var(--surface-border)] text-[var(--color-crema)]"
           >
             Ver detalle

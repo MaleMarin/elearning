@@ -6,12 +6,33 @@ export const dynamic = "force-dynamic";
 
 type MomentoTipo = "momento1" | "momento3";
 
-function parseTipo(v: string | null): MomentoTipo | null {
-  if (v === "momento1" || v === "momento3") return v;
-  return null;
+function parseTipo(v: string | null): string | null {
+  if (!v) return null;
+  const clean = v.trim().toLowerCase();
+  if (!clean) return null;
+  if (!/^[a-z0-9_-]{2,60}$/.test(clean)) return null;
+  return clean;
 }
 
-function docId(uid: string, courseId: string, moduleId: string, tipo: MomentoTipo): string {
+function isLegacyMomentType(v: string): v is MomentoTipo {
+  return v === "momento1" || v === "momento3";
+}
+
+function sanitizeData(input: unknown): Record<string, unknown> {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return {};
+  const source = input as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(source)) {
+    if (!/^[a-zA-Z0-9_-]{1,50}$/.test(k)) continue;
+    if (typeof v === "string") out[k] = v.slice(0, 4000);
+    else if (typeof v === "number" || typeof v === "boolean" || v === null) out[k] = v;
+    else if (Array.isArray(v)) out[k] = v.slice(0, 30);
+    else if (typeof v === "object") out[k] = JSON.parse(JSON.stringify(v));
+  }
+  return out;
+}
+
+function docId(uid: string, courseId: string, moduleId: string, tipo: string): string {
   return `${uid}_${courseId}_${moduleId}_${tipo}`;
 }
 
@@ -31,10 +52,11 @@ export async function GET(req: NextRequest) {
     if (!snap.exists) {
       return NextResponse.json({ completed: false, response: "" });
     }
-    const data = snap.data() as { response?: string; unlocked?: boolean };
+    const data = snap.data() as { response?: string; unlocked?: boolean; data?: Record<string, unknown> };
     return NextResponse.json({
-      completed: tipo === "momento1" ? data?.unlocked === true : true,
+      completed: isLegacyMomentType(tipo) ? (tipo === "momento1" ? data?.unlocked === true : true) : true,
       response: data?.response ?? "",
+      data: data?.data ?? {},
     });
   } catch {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
@@ -55,6 +77,7 @@ export async function POST(req: NextRequest) {
       typeof body.response === "string" ? body.response.trim().slice(0, 2200) : "";
     const unlocked = body.unlocked === true;
     const skipped = body.skipped === true;
+    const data = sanitizeData(body.data);
 
     const db = getFirebaseAdminFirestore();
     const id = docId(user.uid, courseId, moduleId, tipo);
@@ -65,8 +88,9 @@ export async function POST(req: NextRequest) {
         moduleId,
         tipo,
         response,
-        unlocked: tipo === "momento1" ? unlocked : true,
+        unlocked: isLegacyMomentType(tipo) ? (tipo === "momento1" ? unlocked : true) : unlocked,
         skipped,
+        data,
         updatedAt: new Date().toISOString(),
       },
       { merge: true }
