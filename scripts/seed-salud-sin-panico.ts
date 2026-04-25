@@ -10,9 +10,18 @@ const CERT_ID = "cert-salud-sin-panico";
 
 async function main() {
   if (!getApps().length) {
-    const serviceAccount = JSON.parse(
-      process.env.FIREBASE_SERVICE_ACCOUNT_JSON || "{}"
-    );
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+    if (!raw) {
+      console.error(
+        "❌ FIREBASE_SERVICE_ACCOUNT_JSON no está definido.\n" +
+          "Corre el seed con la variable en el comando:\n\n" +
+          "FIREBASE_SERVICE_ACCOUNT_JSON='$(cat ruta/a/serviceAccount.json)' " +
+          "npx ts-node --project tsconfig.json scripts/seed-{nombre}.ts\n\n" +
+          "O define la variable en tu .env.local antes de correr."
+      );
+      process.exit(1);
+    }
+    const serviceAccount = JSON.parse(raw);
     initializeApp({ credential: cert(serviceAccount) });
   }
 
