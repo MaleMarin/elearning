@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { KitIaAnswers } from "@/components/curso/KitVerificacionIA";
+import { Sigla } from "@/components/curso/Sigla";
 
 type ActionValue = "no_transferir" | "llamar_directo" | "pregunta_personal" | "reportar";
 
@@ -80,10 +81,10 @@ export function DecisionAccion({
           <p className="text-sm text-[var(--texto-secundario)]">{ACTION_COPY[decision]}</p>
           <div className="mt-2 flex flex-col gap-1 text-sm">
             <a href="https://www.pdichile.cl" target="_blank" rel="noreferrer" className="text-[#DB5227] underline">
-              PDI Cibercrimen (Chile)
+              <Sigla sigla="PDI" /> Cibercrimen (Chile)
             </a>
             <a href="https://www.condusef.gob.mx" target="_blank" rel="noreferrer" className="text-[#DB5227] underline">
-              CONDUSEF (México)
+              <Sigla sigla="CONDUSEF" /> (México)
             </a>
           </div>
         </div>

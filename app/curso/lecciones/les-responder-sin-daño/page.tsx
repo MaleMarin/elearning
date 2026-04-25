@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { QuienHabloShell } from "@/components/curso/QuienHabloShell";
+import { Sigla } from "@/components/curso/Sigla";
+import { GlosarioPanel } from "@/components/curso/GlosarioPanel";
 
 export default function LeccionResponderSinDanoPage() {
   const [text, setText] = useState("");
@@ -10,7 +12,7 @@ export default function LeccionResponderSinDanoPage() {
   return (
     <QuienHabloShell title="Responder sin hacer daño" duration="Paso 7 · 10 min" step={7}>
       <section className="rounded-[var(--radius)] border border-[var(--surface-border)] bg-[var(--surface)] p-6">
-        <h3 className="text-2xl text-[var(--color-crema)]" style={{ fontFamily: "var(--font-display), sans-serif" }}>Modelo VAR</h3>
+        <h3 className="text-2xl text-[var(--color-crema)]" style={{ fontFamily: "var(--font-display), sans-serif" }}>Modelo <Sigla sigla="VAR" /></h3>
         <p className="mt-2 text-[var(--texto-secundario)]">VERIFICACIÓN - ALERTA - RECURSO</p>
         <ul className="mt-3 grid gap-2 text-sm text-[var(--texto-secundario)]">
           <li>✅ Avisa a quien podría ser el siguiente blanco</li>
@@ -53,6 +55,10 @@ export default function LeccionResponderSinDanoPage() {
         </div>
         {saved && <p className="mt-2 text-sm text-[var(--texto-secundario)]">Guardado.</p>}
       </section>
+      <p className="text-sm text-[var(--texto-secundario)]">
+        Una estafa con <Sigla sigla="IA" /> puede sonar real; el foco está en verificar y avisar sin pánico.
+      </p>
+      <GlosarioPanel siglas={["VAR", "IA"]} />
     </QuienHabloShell>
   );
 }
