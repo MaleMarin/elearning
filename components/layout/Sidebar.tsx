@@ -10,156 +10,48 @@ interface SidebarProps {
   collapsed?: boolean;
 }
 
+const SIDEBAR_BG = "#023661";
+
 const NAV_ITEMS: { href: string; label: string; icon: React.ReactNode }[] = [
   {
     href: "/inicio",
     label: "Inicio",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <rect x="3" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="3" width="7" height="7" rx="1" />
-        <rect x="3" y="14" width="7" height="7" rx="1" />
-        <rect x="14" y="14" width="7" height="7" rx="1" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
       </svg>
     ),
   },
   {
-    href: "/curso",
-    label: "Curso",
+    href: "/cursos",
+    label: "Mis cursos",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 7H20" />
+        <path d="M6.5 7v10" />
+        <path d="M20 7v10" />
       </svg>
     ),
   },
   {
-    href: "/sesiones",
-    label: "Sesiones",
+    href: "/perfil",
+    label: "Mi perfil",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <polygon points="23 7 16 12 23 17 23 7" />
-        <rect x="1" y="5" width="15" height="14" rx="2" />
-      </svg>
-    ),
-  },
-  {
-    href: "/tareas",
-    label: "Tareas",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <polyline points="9 11 12 14 22 4" />
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-      </svg>
-    ),
-  },
-  {
-    href: "/comunidad",
-    label: "Comunidad",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
-  },
-  {
-    href: "/mi-colega",
-    label: "Colega",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-      </svg>
-    ),
-  },
-  {
-    href: "/mentores",
-    label: "Mentores",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <circle cx="12" cy="8" r="6" />
-        <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-      </svg>
-    ),
-  },
-  {
-    href: "/conocimiento",
-    label: "Conocimiento",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
-      </svg>
-    ),
-  },
-  {
-    href: "/laboratorio",
-    label: "Laboratorio",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11l-4 7h14l-4-7V3" />
-      </svg>
-    ),
-  },
-  {
-    href: "/portafolio",
-    label: "Portafolio",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <rect x="2" y="7" width="20" height="14" rx="2" />
-        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-      </svg>
-    ),
-  },
-  {
-    href: "/retos",
-    label: "Retos",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-      </svg>
-    ),
-  },
-  {
-    href: "/egresados",
-    label: "Egresados",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
       </svg>
     ),
   },
   {
     href: "/certificado",
-    label: "Certificado",
+    label: "Certificados",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <circle cx="12" cy="8" r="6" />
-        <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-      </svg>
-    ),
-  },
-  {
-    href: "/soporte",
-    label: "Soporte",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-        <line x1="12" y1="17" x2="12.01" y2="17" />
-      </svg>
-    ),
-  },
-  {
-    href: "/mi-perfil",
-    label: "Perfil",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-        <circle cx="12" cy="7" r="4" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <circle cx="12" cy="8" r="7" />
+        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
       </svg>
     ),
   },
@@ -192,7 +84,7 @@ function SidebarItem({
         style={{
           width: collapsed ? 44 : "calc(100% - 16px)",
           minHeight: 44,
-          borderRadius: 12,
+          borderRadius: "var(--radius-sm, 8px)",
           display: "flex",
           alignItems: "center",
           justifyContent: collapsed ? "center" : "flex-start",
@@ -200,19 +92,13 @@ function SidebarItem({
           padding: collapsed ? 0 : "10px 14px",
           margin: collapsed ? 0 : "2px 8px",
           textDecoration: "none",
-          background: active
-            ? "linear-gradient(135deg, #1428d4, #0a0f8a)"
-            : "var(--bg)",
-          boxShadow: active
-            ? "4px 4px 10px rgba(10,15,138,0.3), -2px -2px 6px rgba(255,255,255,0.5)"
-            : hovered
-              ? "3px 3px 8px var(--sombra-dark), -3px -3px 8px var(--sombra-light)"
-              : "3px 3px 8px var(--sombra-dark), -3px -3px 8px var(--sombra-light)",
-          transition: "all 0.15s ease",
+          borderLeft: active ? "3px solid #DB5227" : "3px solid transparent",
+          background: active ? "var(--surface-hover, rgba(219,82,39,0.15))" : hovered ? "rgba(255,255,255,0.06)" : "transparent",
+          transition: "background 0.15s ease",
         }}
         aria-current={active ? "page" : undefined}
       >
-        <span style={{ color: active ? "white" : "var(--texto-secundario)", display: "flex", alignItems: "center", flexShrink: 0 }}>
+        <span style={{ color: active ? "#FFFFFF" : "rgba(255,255,255,0.82)", display: "flex", alignItems: "center", flexShrink: 0 }}>
           {item.icon}
         </span>
         {!collapsed && (
@@ -220,8 +106,8 @@ function SidebarItem({
             style={{
               fontSize: 13,
               fontWeight: active ? 700 : 500,
-              color: active ? "white" : "var(--texto-secundario)",
-              fontFamily: "'Raleway', sans-serif",
+              color: "#FFFFFF",
+              fontFamily: "var(--font-ui), var(--font-body), sans-serif",
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -238,7 +124,7 @@ function SidebarItem({
             left: 58,
             top: "50%",
             transform: "translateY(-50%)",
-            background: "#0a0f8a",
+            background: "#023661",
             color: "white",
             borderRadius: 8,
             padding: "6px 12px",
@@ -246,25 +132,12 @@ function SidebarItem({
             fontWeight: 600,
             whiteSpace: "nowrap",
             zIndex: 100,
-            fontFamily: "var(--font-heading)",
-            boxShadow: "4px 4px 12px rgba(10,15,138,0.3)",
+            fontFamily: "var(--font-ui), sans-serif",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.35)",
             pointerEvents: "none",
           }}
         >
           {item.label}
-          <div
-            style={{
-              position: "absolute",
-              left: -5,
-              top: "50%",
-              transform: "translateY(-50%)",
-              width: 0,
-              height: 0,
-              borderTop: "5px solid transparent",
-              borderBottom: "5px solid transparent",
-              borderRight: "5px solid #0a0f8a",
-            }}
-          />
         </div>
       )}
     </div>
@@ -277,34 +150,9 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
   const [user, setUser] = useState<{ id: string; email?: string | null } | null>(null);
   const [role, setRole] = useState<string | null>(null);
   const [cohortName, setCohortName] = useState<string | null>(null);
-  const [activeChallenge, setActiveChallenge] = useState<{ id: string; fechaFin: string } | null>(null);
-  const [challengeDaysLeft, setChallengeDaysLeft] = useState(0);
   const router = useRouter();
 
   useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || role === "admin") return;
-    let cancelled = false;
-    fetch("/api/retos/activo", { credentials: "include" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!cancelled && data?.challenge?.id && data.challenge.estado === "activo") {
-          setActiveChallenge({ id: data.challenge.id, fechaFin: data.challenge.fechaFin });
-        }
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, [role]);
-
-  useEffect(() => {
-    if (!activeChallenge?.fechaFin) return;
-    const fin = new Date(activeChallenge.fechaFin).getTime();
-    const update = () => setChallengeDaysLeft(Math.max(0, Math.ceil((fin - Date.now()) / (24 * 60 * 60 * 1000))));
-    update();
-    const t = setInterval(update, 60 * 60 * 1000);
-    return () => clearInterval(t);
-  }, [activeChallenge?.id, activeChallenge?.fechaFin]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -316,8 +164,12 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
         setUser(data.uid ? { id: data.uid, email: data.email ?? undefined } : null);
         setRole(data.role ?? null);
       })
-      .catch(() => { if (!cancelled) setUser(null); });
-    return () => { cancelled = true; };
+      .catch(() => {
+        if (!cancelled) setUser(null);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -329,7 +181,9 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
         if (!cancelled && data?.cohortName) setCohortName(data.cohortName);
       })
       .catch(() => {});
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [role]);
 
   const handleSignOut = async () => {
@@ -338,19 +192,15 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
     router.refresh();
   };
 
-  const filteredNavItems = NAV_ITEMS.filter(
-    (item) => !(item.href === "/laboratorio" && !user)
-  );
-
   return (
     <aside
       aria-label="Navegación principal"
       className="sidebar-neuro"
       style={{
-        width: collapsed ? 64 : 180,
-        minWidth: collapsed ? 64 : 180,
-        background: "var(--bg)",
-        boxShadow: "4px 0 14px var(--sombra-dark), -1px 0 4px var(--sombra-light)",
+        width: collapsed ? 64 : 200,
+        minWidth: collapsed ? 64 : 200,
+        background: SIDEBAR_BG,
+        boxShadow: "4px 0 18px rgba(0,0,0,0.25)",
         display: "flex",
         flexDirection: "column",
         alignItems: collapsed ? "center" : "flex-start",
@@ -389,18 +239,17 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
             width: "auto",
             maxWidth: collapsed ? 42 : 168,
             flexShrink: 0,
+            filter: "brightness(0) invert(1)",
           }}
         />
       </Link>
       {!collapsed && cohortName && (
         <span
           style={{
-            background: "var(--bg)",
-            color: "var(--texto-secundario)",
+            color: "rgba(255,255,255,0.75)",
             fontSize: 9,
             borderRadius: 20,
             padding: "3px 10px",
-            boxShadow: "inset 2px 2px 4px var(--sombra-dark), inset -2px -2px 4px var(--sombra-light)",
             marginBottom: 8,
             marginLeft: 16,
             display: "inline-block",
@@ -415,75 +264,72 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
         </span>
       )}
 
-      <nav className="flex flex-col gap-2 flex-1 px-2 w-full" role="navigation" aria-label="Menú principal" style={{ paddingLeft: collapsed ? 0 : 8, paddingRight: collapsed ? 0 : 8 }}>
-        {filteredNavItems.map((item) => {
+      <nav
+        className="flex flex-col gap-1 flex-1 px-2 w-full"
+        role="navigation"
+        aria-label="Menú principal"
+        style={{ paddingLeft: collapsed ? 0 : 4, paddingRight: collapsed ? 0 : 4 }}
+      >
+        {NAV_ITEMS.map((item) => {
           const isActive =
             mounted &&
-            (pathname === item.href || (item.href !== "/inicio" && pathname?.startsWith(item.href)));
-          return (
-            <SidebarItem
-              key={item.href}
-              item={item}
-              collapsed={collapsed}
-              active={!!isActive}
-            />
-          );
+            (pathname === item.href ||
+              (item.href !== "/inicio" && pathname?.startsWith(item.href)));
+          return <SidebarItem key={item.href} item={item} collapsed={collapsed} active={!!isActive} />;
         })}
-        {activeChallenge && (
-          <Link
-            href={`/retos/${activeChallenge.id}`}
-            title="Reto activo de grupo"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: collapsed ? 0 : 10,
-              justifyContent: collapsed ? "center" : "flex-start",
-              padding: collapsed ? "10px" : "12px 16px",
-              borderRadius: 12,
-              minHeight: 44,
-              marginTop: 8,
-              background: "var(--bg)",
-              color: "var(--texto-secundario)",
-              fontFamily: "var(--font-heading)",
-              fontSize: 13,
-              fontWeight: 600,
-              boxShadow: "4px 4px 9px var(--sombra-dark), -4px -4px 9px var(--sombra-light)",
-              textDecoration: "none",
-              width: collapsed ? 44 : "calc(100% - 16px)",
-              marginLeft: collapsed ? 0 : 8,
-            }}
-          >
-            <span style={{ flexShrink: 0 }} aria-hidden>🏆</span>
-            {!collapsed && (
-              <>
-                <span className="flex-1 min-w-0">Reto activo</span>
-                <span style={{ fontSize: 11, fontWeight: 700, background: "#00e5a0", color: "#0a1628", padding: "2px 8px", borderRadius: 20 }}>
-                  {challengeDaysLeft} días
-                </span>
-              </>
-            )}
-          </Link>
+
+        {role === "facilitador" && (
+          <div style={{ marginTop: 12, borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: 10, width: "100%" }}>
+            <SidebarItem
+              key="nav-facilitador"
+              item={{
+                href: "/facilitador",
+                label: "Facilitador",
+                icon: (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                ),
+              }}
+              collapsed={collapsed}
+              active={mounted && pathname?.startsWith("/facilitador")}
+            />
+          </div>
         )}
-        {(role === "admin" || role === "mentor") && (
-          <>
-            <div style={{ borderTop: "1px solid rgba(194,200,214,0.35)", marginTop: 12, paddingTop: 8, width: "100%" }} />
+
+        {role === "admin" && (
+          <div style={{ marginTop: 12, borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: 10, width: "100%" }}>
             {!collapsed && (
-              <>
-                <Link href="/admin" style={{ fontSize: 12, fontWeight: 600, color: "#4a5580", padding: "8px 12px", display: "block" }}>Admin</Link>
-                <Link href="/admin/cursos" style={{ fontSize: 12, fontWeight: 600, color: "#4a5580", padding: "8px 12px", display: "block" }}>Cursos (admin)</Link>
-                {role === "admin" && (
-                  <Link href="/admin/cohortes" style={{ fontSize: 12, fontWeight: 600, color: "#4a5580", padding: "8px 12px", display: "block" }}>Grupos</Link>
-                )}
-                <Link href="/panel/contenido" style={{ fontSize: 12, fontWeight: 600, color: "#4a5580", padding: "8px 12px", display: "block" }}>Panel contenido</Link>
-                <Link href="/panel/comunicacion" style={{ fontSize: 12, fontWeight: 600, color: "#4a5580", padding: "8px 12px", display: "block" }}>Comunicación</Link>
-                <Link href="/admin/notificaciones" style={{ fontSize: 12, fontWeight: 600, color: "#4a5580", padding: "8px 12px", display: "block" }}>Notificaciones</Link>
-              </>
+              <div style={{ paddingLeft: 12, display: "flex", flexDirection: "column", gap: 6 }}>
+                <Link href="/admin" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.85)" }}>
+                  Admin
+                </Link>
+                <Link href="/admin/cursos" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.85)" }}>
+                  Cursos (admin)
+                </Link>
+              </div>
             )}
-          </>
+          </div>
         )}
       </nav>
 
-      <div style={{ borderTop: "1px solid rgba(194,200,214,0.35)", paddingTop: 12, paddingLeft: collapsed ? 0 : 16, paddingRight: collapsed ? 0 : 16, paddingBottom: 12, width: "100%", display: "flex", flexDirection: "column", alignItems: collapsed ? "center" : "stretch", gap: 8 }}>
+      <div
+        style={{
+          borderTop: "1px solid rgba(255,255,255,0.12)",
+          paddingTop: 12,
+          paddingLeft: collapsed ? 0 : 16,
+          paddingRight: collapsed ? 0 : 16,
+          paddingBottom: 12,
+          width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: collapsed ? "center" : "stretch",
+          gap: 8,
+        }}
+      >
         {!collapsed && <SidebarProfileCard user={user} onSignOut={handleSignOut} showSignOutButton={false} />}
         {user && (
           <button
@@ -497,19 +343,18 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
               justifyContent: collapsed ? "center" : "center",
               gap: 8,
               padding: collapsed ? 10 : "10px 16px",
-              borderRadius: 12,
+              borderRadius: "var(--radius-sm, 8px)",
               border: "none",
               cursor: "pointer",
-              background: "var(--bg)",
-              color: "#b91c1c",
-              fontFamily: "var(--font-heading)",
+              background: "rgba(0,0,0,0.2)",
+              color: "#fecaca",
+              fontFamily: "var(--font-ui), sans-serif",
               fontSize: 13,
               fontWeight: 600,
-              boxShadow: "3px 3px 7px var(--sombra-dark), -3px -3px 7px var(--sombra-light)",
               width: collapsed ? 44 : "100%",
             }}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
               <polyline points="16 17 21 12 16 7" />
               <line x1="21" y1="12" x2="9" y2="12" />

@@ -3,74 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  BookOpen,
-  FileText,
-  Library,
-  ListChecks,
-  Users,
-  UsersRound,
-  Award,
-  MessageSquare,
-  BarChart3,
-  ClipboardList,
-  ShieldCheck,
-  Target,
-  Key,
-  Lightbulb,
-  Route,
-  LayoutDashboard,
-  LogOut,
-  FileEdit,
-  Bookmark,
-} from "lucide-react";
+import { BookOpen, LayoutDashboard, LogOut, Users } from "lucide-react";
 
-const SIDEBAR_BG = "#1428d4";
+const SIDEBAR_BG = "#023661";
 const SIDEBAR_WIDTH = 220;
 
-const SECTIONS = [
-  {
-    title: "CONTENIDO",
-    items: [
-      { href: "/admin/cursos", label: "Cursos", icon: BookOpen },
-      { href: "/admin/banco-preguntas", label: "Banco de preguntas", icon: Library },
-      { href: "/admin/propuestas", label: "Propuestas", icon: FileEdit },
-      { href: "/admin/glosario", label: "Glosario", icon: Bookmark },
-    ],
-  },
-  {
-    title: "ALUMNOS",
-    items: [
-      { href: "/admin/alumnos", label: "Todos los alumnos", icon: Users },
-      { href: "/admin/cohortes", label: "Cohortes", icon: UsersRound },
-      { href: "/admin/reglas", label: "Reglas de inscripción", icon: ListChecks },
-      { href: "/admin/rutas", label: "Rutas de aprendizaje", icon: Route },
-      { href: "/admin/certificados", label: "Certificados", icon: Award },
-    ],
-  },
-  {
-    title: "COMUNICACIÓN",
-    items: [
-      { href: "/admin/notificaciones", label: "Notificaciones", icon: MessageSquare },
-    ],
-  },
-  {
-    title: "ANÁLISIS",
-    items: [
-      { href: "/admin/necesidades", label: "Necesidades de aprendizaje", icon: Lightbulb },
-      { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
-      { href: "/admin/evaluaciones", label: "Evaluaciones", icon: ClipboardList },
-      { href: "/admin/moderacion", label: "Moderación", icon: ShieldCheck },
-    ],
-  },
-  {
-    title: "SISTEMA",
-    items: [
-      { href: "/admin/competencias", label: "Competencias SPC", icon: Target },
-      { href: "/admin/api-keys", label: "API keys", icon: Key },
-      { href: "/admin/auditoria", label: "Auditoría", icon: FileText },
-    ],
-  },
+const NAV = [
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/cursos", label: "Cursos", icon: BookOpen },
+  { href: "/admin/alumnos", label: "Alumnos", icon: Users },
 ] as const;
 
 export function AdminSidebar() {
@@ -89,7 +30,7 @@ export function AdminSidebar() {
       style={{
         width: SIDEBAR_WIDTH,
         background: SIDEBAR_BG,
-        fontFamily: "var(--font)",
+        fontFamily: "var(--font-ui), var(--font-body), sans-serif",
       }}
       aria-label="Navegación administrador"
     >
@@ -100,7 +41,7 @@ export function AdminSidebar() {
           aria-label="Admin — Precisar"
         >
           <Image
-            src="/politica-digita-logo-head.png"
+            src="/logo-precisar.png"
             alt="Precisar"
             width={180}
             height={50}
@@ -108,46 +49,27 @@ export function AdminSidebar() {
             priority
           />
         </Link>
-        <span className="text-xs font-medium text-white/70 tracking-wide mt-1">Panel de administración</span>
+        <span className="text-xs font-medium text-white/70 tracking-wide mt-1">Panel Precisar</span>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-6" role="navigation">
-        <Link
-          href="/admin"
-          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
-            pathname === "/admin" ? "bg-white/15 text-white" : "text-white/90 hover:bg-white/10"
-          }`}
-        >
-          <LayoutDashboard className="w-5 h-5 flex-shrink-0" aria-hidden />
-          <span className="font-medium">Dashboard</span>
-        </Link>
-
-        {SECTIONS.map((section) => (
-          <div key={section.title}>
-            <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-white/50">
-              {section.title}
-            </p>
-            <ul className="space-y-0.5">
-              {section.items.map((item) => {
-                const isActive = pathname === item.href || (String(item.href) !== "/admin" && pathname.startsWith(item.href));
-                const Icon = item.icon;
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
-                        isActive ? "bg-white/15 text-white" : "text-white/90 hover:bg-white/10"
-                      }`}
-                    >
-                      <Icon className="w-5 h-5 flex-shrink-0" aria-hidden />
-                      <span className="text-sm font-medium">{item.label}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1" role="navigation">
+        {NAV.map((item) => {
+          const isActive =
+            pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
+                isActive ? "bg-white/15 text-white border-l-[3px] border-[#DB5227]" : "text-white/90 hover:bg-white/10 border-l-[3px] border-transparent"
+              }`}
+            >
+              <Icon className="w-5 h-5 flex-shrink-0" aria-hidden />
+              <span className="text-sm font-medium">{item.label}</span>
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="p-3 border-t border-white/10">
@@ -160,7 +82,7 @@ export function AdminSidebar() {
         <button
           type="button"
           onClick={handleSignOut}
-          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-red-300 hover:bg-red-500/20 hover:text-red-200 transition-colors text-sm font-medium"
+          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-red-200 hover:bg-red-500/20 hover:text-red-100 transition-colors text-sm font-medium"
         >
           <LogOut className="w-5 h-5 flex-shrink-0" aria-hidden />
           Cerrar sesión

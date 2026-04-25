@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import nextDynamic from "next/dynamic";
-import { Raleway, Source_Sans_3, Space_Mono } from "next/font/google";
+import { Bebas_Neue, Instrument_Serif, Syne } from "next/font/google";
 import "./globals.css";
 import { ConditionalLayout } from "@/components/layout/ConditionalLayout";
 import { AssistantProvider } from "@/contexts/AssistantContext";
@@ -16,24 +16,24 @@ const AxeDev = nextDynamic(
 
 export const dynamic = "force-dynamic";
 
-const raleway = Raleway({
+const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-raleway",
+  weight: "400",
+  variable: "--font-bebas",
   display: "swap",
 });
 
-const sourceSans = Source_Sans_3({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-source-sans",
+  weight: "400",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
@@ -43,27 +43,34 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
-/* Neumorfismo: fondo base #f0f2f5 para que las sombras se vean. */
+/* Precisar — base editorial oscura (variables ampliadas en app/globals.css). */
 const defaultRootVars = `
-  --neu-bg: #e8eaf0;
-  --primary: #1428d4;
-  --primary-hover: #2b4fff;
-  --primary-soft: rgba(20,40,212,0.08);
-  --accent: #00e5a0;
-  --success: #00b87d;
-  --bg: #e8eaf0;
-  --surface: #f0f2f5;
-  --surface-soft: #f0f2f5;
-  --ink: #1428d4;
-  --muted: #6b7280;
-  --line: rgba(20,40,212,0.1);
-  --line-subtle: rgba(20,40,212,0.06);
-  --sidebar-bg: #f0f2f5;
-  --cream: #f0f2f5;
-  --canvas: #f0f2f5;
-  --canvas-sidebar: #f0f2f5;
-  --ink-muted: #6b7280;
-  --card: #f0f2f5;
+  --color-base: #0A0C12;
+  --color-azul: #023661;
+  --color-naranja: #DB5227;
+  --color-blanco: #FFFFFF;
+  --color-crema: #F5F0E8;
+  --neu-bg: #0A0C12;
+  --surface: rgba(255,255,255,0.04);
+  --surface-border: rgba(255,255,255,0.08);
+  --surface-hover: rgba(219,82,39,0.1);
+  --primary: #023661;
+  --primary-hover: #034a7a;
+  --primary-soft: rgba(2,54,97,0.35);
+  --accent: #DB5227;
+  --success: #22c55e;
+  --bg: #0A0C12;
+  --surface-soft: rgba(255,255,255,0.04);
+  --ink: #F5F0E8;
+  --muted: rgba(245,240,232,0.65);
+  --line: rgba(255,255,255,0.1);
+  --line-subtle: rgba(255,255,255,0.06);
+  --sidebar-bg: #023661;
+  --cream: #F5F0E8;
+  --canvas: #0A0C12;
+  --canvas-sidebar: #023661;
+  --ink-muted: rgba(245,240,232,0.55);
+  --card: rgba(255,255,255,0.04);
 `;
 
 const criticalCss = `
@@ -100,10 +107,10 @@ const criticalCss = `
   .gap-4 { gap: 1rem; }
   .overflow-y-auto { overflow-y: auto; }
   .card-premium {
-    background: #f0f2f5 !important;
+    background: rgba(255,255,255,0.04) !important;
     border-radius: 20px;
-    border: none !important;
-    box-shadow: 8px 8px 18px rgba(174,183,194,0.65), -8px -8px 18px rgba(255,255,255,0.92);
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    box-shadow: 8px 8px 24px rgba(0,0,0,0.35);
   }
   .relative { position: relative; }
   .z-10 { z-index: 10; }
@@ -123,7 +130,7 @@ const criticalCss = `
   .skip-link:focus {
     left: 1rem;
     outline: none;
-    box-shadow: 0 0 0 2px #f0f2f5, 0 0 0 4px var(--primary);
+    box-shadow: 0 0 0 2px #0A0C12, 0 0 0 4px var(--primary);
   }
 `;
 
@@ -149,7 +156,7 @@ export default async function RootLayout({
       lang="es"
       suppressHydrationWarning
       data-tenant={tenant?.tenantId ?? undefined}
-      className={`${raleway.variable} ${sourceSans.variable} ${spaceMono.variable}`}
+      className={`${bebasNeue.variable} ${instrumentSerif.variable} ${syne.variable}`}
     >
       <head>
         <script

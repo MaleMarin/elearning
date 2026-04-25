@@ -23,124 +23,116 @@
 }
 
 /* ==========================================================================
-   NEUMORFISMO GLOBAL — POLÍTICA DIGITAL
-   Fondo base #f0f2f5 (frío, moderno). Sombras ajustadas para contraste.
+   PRECISAR — sistema de color y tipografía (editorial oscuro)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700&display=swap');
-
 :root {
-  /* Tipografía — Raleway (títulos/UI), Source Sans Pro (contenido), Space Mono (datos/código) */
-  --font-heading: var(--font-raleway), 'Raleway', sans-serif;
-  --font-body: var(--font-source-sans), 'Source Sans 3', sans-serif;
+  /* Colores Precisar */
+  --color-base: #0A0C12;
+  --color-azul: #023661;
+  --color-naranja: #DB5227;
+  --color-blanco: #FFFFFF;
+  --color-crema: #F5F0E8;
 
-  /* Fondo base neumórfico — frío, moderno */
-  --neu-bg: #f0f2f5;
-  --neu-bg-dark: #1a1f2e;
+  /* Neumorfismo → editorial oscuro */
+  --neu-bg: #0A0C12;
+  --neu-bg-dark: #05060a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-hover: rgba(219, 82, 39, 0.1);
 
-  /* Sombras neumórficas (más fuerte) */
-  --neu-shadow-out: 8px 8px 18px rgba(174,183,194,0.65), -8px -8px 18px rgba(255,255,255,0.92);
-  --neu-shadow-out-sm: 4px 4px 10px rgba(174,183,194,0.6), -4px -4px 10px rgba(255,255,255,0.9);
-  --neu-shadow-in: inset 4px 4px 10px rgba(174,183,194,0.55), inset -4px -4px 10px rgba(255,255,255,0.85);
+  /* Tipografía (next/font inyecta --font-bebas, --font-instrument, --font-syne) */
+  --font-display: var(--font-bebas), "Bebas Neue", sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", serif;
+  --font-ui: var(--font-syne), "Syne", sans-serif;
+  --font-heading: var(--font-display);
+  --font-body: var(--font-ui);
+  --font: var(--font-body);
+  --font-sans: var(--font-body);
 
-  --neu-shadow-in-sm:
-    inset 2px 2px 6px rgba(174, 183, 194, 0.5),
-    inset -2px -2px 6px rgba(255, 255, 255, 0.82);
-
-  /* Azul eléctrico (moras) — primario */
-  --azul:       #1428d4;
-  --azul-mid:   #2b4fff;
-  --azul-bright: #2b4fff;
-  --azul-dark:  #0a0f8a;
-
-  /* Verde menta — acento */
-  --acento:       #00e5a0;
-  --acento-dark:  #00b87d;
-  --acento-glow:  rgba(0, 229, 160, 0.35);
-
-  --texto:      #1428d4;
-  --texto-sub:  #6b7280;
-  --texto-hint: #9ca3af;
-
-  /* Glow para elementos activos */
-  --neu-glow:
-    6px 6px 14px rgba(174, 183, 194, 0.6),
-    -6px -6px 14px rgba(255, 255, 255, 0.92),
-    0 0 20px rgba(20, 40, 212, 0.12);
-  --neu-glow-acento:
-    6px 6px 14px rgba(174, 183, 194, 0.6),
-    -6px -6px 14px rgba(255, 255, 255, 0.92),
-    0 0 16px rgba(0, 229, 160, 0.25);
-
-  /* Radios */
-  --r-sm:  10px;
-  --r-md:  16px;
-  --r-lg:  20px;
-  --r-xl:  24px;
+  /* Espaciado */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius);
+  --r-lg: 20px;
+  --r-xl: 24px;
   --r-pill: 50px;
 
-  /* Tipografía (alias para compatibilidad) */
-  --font: var(--font-body);
+  /* Sombras (oscuro) */
+  --neu-shadow-out: 8px 8px 22px rgba(0, 0, 0, 0.45), -4px -4px 16px rgba(255, 255, 255, 0.03);
+  --neu-shadow-out-sm: 4px 4px 12px rgba(0, 0, 0, 0.4), -2px -2px 8px rgba(255, 255, 255, 0.02);
+  --neu-shadow-in: inset 3px 3px 10px rgba(0, 0, 0, 0.45), inset -2px -2px 8px rgba(255, 255, 255, 0.04);
+  --neu-shadow-in-sm: inset 2px 2px 6px rgba(0, 0, 0, 0.4), inset -2px -2px 6px rgba(255, 255, 255, 0.04);
+  --neu-glow: var(--neu-shadow-out);
+  --neu-glow-acento: 0 0 20px rgba(219, 82, 39, 0.25);
 
-  /* Compatibilidad con UI existente (alias a neumorfismo) */
-  --primary:       var(--azul);
+  --azul: var(--color-azul);
+  --azul-mid: #0a4d84;
+  --azul-bright: #0c5a9a;
+  --azul-dark: #012747;
+
+  --acento: var(--color-naranja);
+  --acento-dark: #b8431f;
+  --acento-glow: rgba(219, 82, 39, 0.35);
+
+  --texto: var(--color-crema);
+  --texto-sub: rgba(245, 240, 232, 0.72);
+  --texto-hint: rgba(245, 240, 232, 0.45);
+
+  --primary: var(--color-azul);
   --primary-hover: var(--azul-mid);
-  --primary-soft:  rgba(20, 40, 212, 0.08);
-  --accent:        var(--acento);
-  --accent-soft:   rgba(0, 229, 160, 0.12);
-  --success:       #00b87d;
-  --success-soft:  rgba(0, 229, 160, 0.12);
-  --bg:            var(--neu-bg);
-  --surface:       var(--neu-bg);
-  --surface-soft:  var(--neu-bg);
-  --ink:           var(--texto);
-  --muted:         var(--texto-sub);
-  --line:          rgba(20, 40, 212, 0.1);
-  --line-subtle:   rgba(20, 40, 212, 0.06);
-  --coral:         #DC2626;
-  --coral-soft:    #FEF2F2;
-  --coral-hover:   #B91C1C;
-  --amber:         #F59E0B;
-  --amber-soft:    #FFFBEB;
-  --sidebar-bg:    var(--neu-bg);
-  --sidebar-border: transparent;
-  --neutral-soft:  var(--neu-bg);
-  --overlay:       rgba(20, 40, 212, 0.35);
-  --overlay-light: rgba(20, 40, 212, 0.05);
-  --cream:         var(--neu-bg);
-  --cream-dark:    var(--neu-bg);
-  --canvas:        var(--neu-bg);
-  --canvas-sidebar: var(--neu-bg);
-  --canvas-sidebar-border: transparent;
-  --ink-muted:     var(--texto-sub);
-  --text:          var(--texto);
-  --text-muted:    var(--texto-sub);
-  --card:          var(--neu-bg);
-  --font-sans:     var(--font);
-  --error:         #b91c1c;
+  --primary-soft: rgba(2, 54, 97, 0.35);
+  --accent: var(--color-naranja);
+  --accent-soft: rgba(219, 82, 39, 0.15);
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.15);
+  --bg: var(--neu-bg);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --ink: var(--color-crema);
+  --muted: var(--texto-sub);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-subtle: rgba(255, 255, 255, 0.06);
+  --coral: #f87171;
+  --coral-soft: rgba(248, 113, 113, 0.12);
+  --coral-hover: #ef4444;
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --sidebar-bg: var(--color-azul);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --neutral-soft: rgba(255, 255, 255, 0.04);
+  --overlay: rgba(0, 0, 0, 0.55);
+  --overlay-light: rgba(255, 255, 255, 0.06);
+  --cream: var(--color-crema);
+  --cream-dark: #e8e0d4;
+  --canvas: var(--neu-bg);
+  --canvas-sidebar: var(--color-azul);
+  --canvas-sidebar-border: rgba(255, 255, 255, 0.08);
+  --ink-muted: var(--texto-sub);
+  --text: var(--texto);
+  --text-muted: var(--texto-sub);
+  --card: var(--surface);
+  --error: #f87171;
 
-  /* Sombras (neumórficas o compat) */
-  --shadow-card:     var(--neu-shadow-out);
-  --shadow-card-hover: 10px 10px 20px rgba(174, 183, 194, 0.65), -10px -10px 20px rgba(255, 255, 255, 0.92);
+  --shadow-card: var(--neu-shadow-out);
+  --shadow-card-hover: 12px 12px 28px rgba(0, 0, 0, 0.5);
   --shadow-card-inset: var(--neu-shadow-in-sm);
   --inset-highlight: none;
-  --elevation-0:    none;
-  --elevation-1:    var(--neu-shadow-out);
-  --elevation-2:    var(--shadow-card-hover);
+  --elevation-0: none;
+  --elevation-1: var(--neu-shadow-out);
+  --elevation-2: var(--shadow-card-hover);
   --shadow-sidebar: var(--neu-shadow-out);
-  --shadow-input-focus: var(--neu-shadow-in), 0 0 0 2px rgba(43, 79, 255, 0.25);
+  --shadow-input-focus: 0 0 0 2px rgba(219, 82, 39, 0.45);
   --shadow-list-row: var(--neu-shadow-out-sm);
-  --shadow-list-row-hover: var(--neu-glow);
-  --focus-ring: 0 0 0 3px rgba(43, 79, 255, 0.4);
+  --shadow-list-row-hover: var(--neu-glow-acento);
+  --focus-ring: 0 0 0 3px rgba(219, 82, 39, 0.45);
   --focus-ring-offset: 2px;
 
-  /* Modo claro — variables para tema (body, cards, sombras) */
-  --bg: #e8eaf0;
-  --sombra-dark: #c2c8d6;
-  --sombra-light: #ffffff;
-  --texto-principal: #0a0f8a;
-  --texto-secundario: #4a5580;
-  --texto-muted: #8892b0;
+  --sombra-dark: rgba(0, 0, 0, 0.45);
+  --sombra-light: rgba(255, 255, 255, 0.06);
+  --texto-principal: var(--color-crema);
+  --texto-secundario: rgba(245, 240, 232, 0.72);
+  --texto-muted: rgba(245, 240, 232, 0.5);
 }
 
 /* Modo oscuro — data-theme="dark" (toggle desde la app) */

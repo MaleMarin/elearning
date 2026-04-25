@@ -16,6 +16,7 @@ const STANDALONE_PATHS = [
   "/recuperar-contrasena",
   "/recuperar",
   "/no-inscrito",
+  "/pantalla",
 ];
 
 const CON_PANEL_DERECHO = ["/inicio"];
