@@ -213,7 +213,7 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
     >
       <Link
         href="/inicio"
-        aria-label="Precisar - Inicio"
+        aria-label="Precisar Aprende - Inicio"
         style={{
           display: "flex",
           alignItems: "center",
@@ -228,7 +228,7 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
       >
         <Image
           src="/logo-precisar.png"
-          alt="Precisar"
+          alt="Precisar Aprende"
           width={200}
           height={64}
           priority
@@ -243,6 +243,30 @@ export function Sidebar({ collapsed = true }: SidebarProps) {
           }}
         />
       </Link>
+      {!collapsed && (
+        <div style={{ paddingLeft: 16, marginTop: -10, marginBottom: 12 }}>
+          <p
+            style={{
+              color: "#FFFFFF",
+              fontFamily: "var(--font-display), sans-serif",
+              fontSize: "1.4rem",
+              lineHeight: 1,
+            }}
+          >
+            Precisar Aprende
+          </p>
+          <p
+            style={{
+              color: "rgba(255,255,255,0.5)",
+              fontFamily: "var(--font-serif), serif",
+              fontSize: "0.75rem",
+              marginTop: 2,
+            }}
+          >
+            Aprende con criterio
+          </p>
+        </div>
+      )}
       {!collapsed && cohortName && (
         <span
           style={{

@@ -79,19 +79,14 @@ export default function CursosPage() {
   return (
     <main className="max-w-6xl mx-auto px-4 py-10">
       <header className="mb-10">
-        <p className="uppercase text-xs tracking-[0.15em] text-[var(--texto-secundario)]">
-          Precisar Aprende
-        </p>
         <h1
-          className="text-[clamp(3rem,10vw,7rem)] leading-none text-[var(--color-crema)]"
+          className="text-[clamp(3rem,8vw,7rem)] leading-none text-[var(--color-crema)]"
           style={{ fontFamily: "var(--font-display), sans-serif" }}
         >
-          Herramientas para navegar
-          <br />
-          con criterio.
+          Precisar Aprende
         </h1>
-        <p className="mt-3 text-[var(--texto-secundario)]" style={{ fontFamily: "var(--font-serif), serif", fontSize: "1.125rem" }}>
-          8 cursos completos para comunidad, docentes y facilitación.
+        <p className="mt-3 text-[rgba(255,255,255,0.7)]" style={{ fontFamily: "var(--font-serif), serif", fontSize: "clamp(1rem,2vw,1.25rem)" }}>
+          Herramientas para navegar el mundo digital con criterio.
         </p>
       </header>
 
@@ -99,22 +94,25 @@ export default function CursosPage() {
         {CURSOS.map((curso) => (
           <article
             key={curso.num}
-            className="rounded-[var(--radius-lg)] border border-[var(--surface-border)] bg-[var(--surface)] p-6 transition-all hover:scale-[1.02]"
-            style={{ boxShadow: `0 8px 32px color-mix(in srgb, ${curso.color} 25%, transparent)` }}
+            className="rounded-[var(--radius-lg)] border border-[var(--surface-border)] bg-[var(--surface)] p-6 hover:scale-[1.02]"
+            style={{
+              transition: "all 0.3s ease",
+              boxShadow: "none",
+            }}
           >
             <div className="mb-4 h-1 w-full rounded" style={{ background: curso.color }} />
-            <p className="text-4xl leading-none" style={{ color: curso.color, fontFamily: "var(--font-display), sans-serif" }}>
+            <p className="text-[3rem] leading-none" style={{ color: curso.color, fontFamily: "var(--font-display), sans-serif" }}>
               {curso.num}
             </p>
-            <h2 className="mt-2 text-4xl leading-none text-[var(--color-crema)]" style={{ fontFamily: "var(--font-display), sans-serif" }}>
+            <h2 className="mt-2 leading-none text-[var(--color-crema)]" style={{ fontFamily: "var(--font-display), sans-serif", fontSize: "clamp(1.5rem,3vw,2rem)" }}>
               {curso.title}
             </h2>
-            <p className="mt-2 text-[var(--texto-secundario)]" style={{ fontFamily: "var(--font-serif), serif" }}>
+            <p className="mt-2 text-[rgba(255,255,255,0.7)]" style={{ fontFamily: "var(--font-serif), serif", fontSize: "1rem" }}>
               {curso.subtitle}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="rounded-full border border-[var(--surface-border)] px-3 py-1 text-xs text-[var(--texto-secundario)]">{curso.duration}</span>
-              <span className="rounded-full border border-[var(--surface-border)] px-3 py-1 text-xs text-[var(--texto-secundario)]">{curso.level}</span>
+              <span className="rounded-full px-3 py-1 text-[0.75rem] text-[var(--color-crema)]" style={{ background: "var(--surface-2)", fontFamily: "var(--font-ui), sans-serif" }}>{curso.duration}</span>
+              <span className="rounded-full px-3 py-1 text-[0.75rem] text-[var(--color-crema)]" style={{ background: "var(--surface-2)", fontFamily: "var(--font-ui), sans-serif" }}>{curso.level}</span>
             </div>
             <Link
               href={curso.href}
@@ -123,6 +121,11 @@ export default function CursosPage() {
             >
               Comenzar
             </Link>
+            <style jsx>{`
+              article:hover {
+                box-shadow: 0 8px 32px color-mix(in srgb, ${curso.color} 30%, transparent);
+              }
+            `}</style>
           </article>
         ))}
       </div>

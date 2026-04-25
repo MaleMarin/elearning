@@ -38,6 +38,7 @@
   --neu-bg: #0A0C12;
   --neu-bg-dark: #05060a;
   --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.08);
   --surface-border: rgba(255, 255, 255, 0.08);
   --surface-hover: rgba(219, 82, 39, 0.1);
   --curso-3: #1B6B3A;
@@ -46,6 +47,9 @@
   --curso-6: #1A5276;
   --curso-7: #145A32;
   --curso-8: #6C3483;
+  --claro: #22c55e;
+  --dudoso: #F5C800;
+  --alerta: #ef4444;
 
   /* Tipografía (next/font inyecta --font-bebas, --font-instrument, --font-syne) */
   --font-display: var(--font-bebas), "Bebas Neue", sans-serif;

@@ -29,6 +29,7 @@ import LessonComplete from "@/components/learning/LessonComplete";
 import FlashcardDeck from "@/components/learning/FlashcardDeck";
 import LessonNotes from "@/components/lessons/LessonNotes";
 import { ChevronLeft, ChevronRight, CheckCircle } from "lucide-react";
+import { BarraProgresoCurso } from "@/components/curso/BarraProgresoCurso";
 
 export default function CursoLeccionPage() {
   const params = useParams();
@@ -295,7 +296,6 @@ export default function CursoLeccionPage() {
   const { lesson, module: moduleContext, prevLessonId, nextLessonId, totalLessons, lessonIndex } = api;
   const useBlocks = Array.isArray(lesson.blocks) && lesson.blocks.length > 0;
   const contentHtml = !useBlocks && lesson.content ? simpleMarkdownToHtml(lesson.content) : "";
-  const progressValue = completedLessonIds.length;
   const h5pContentById = lesson.h5pContent && lesson.h5pContentId
     ? { [lesson.h5pContentId]: lesson.h5pContent }
     : {};
@@ -347,40 +347,14 @@ export default function CursoLeccionPage() {
         />
       </div>
 
-      {/* Visibilidad de estado: el alumno sabe dónde está y cuánto falta. */}
       {totalLessons > 0 && (
         <div className="space-y-2" role="region" aria-label="Progreso del curso">
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <span className="text-[var(--ink-muted)]">
-              Lección {lessonIndex} de {totalLessons}
-              {estimatedLabel && (
-                <span className="ml-2" aria-label="Duración estimada">
-                  · {estimatedLabel}
-                </span>
-              )}
-            </span>
-          </div>
-          <div className="grid grid-cols-8 gap-1" aria-label={`Paso ${lessonIndex} de 8`}>
-            {Array.from({ length: 8 }, (_, i) => {
-              const n = i + 1;
-              const state = n < lessonIndex ? "done" : n === lessonIndex ? "active" : "pending";
-              return (
-                <span
-                  key={n}
-                  className={`h-3 rounded-full ${state === "active" ? "animate-pulse" : ""}`}
-                  style={{
-                    background:
-                      state === "active"
-                        ? "#DB5227"
-                        : state === "done"
-                          ? courseAccent
-                          : "rgba(255,255,255,0.2)",
-                  }}
-                />
-              );
-            })}
-          </div>
-          <p className="text-xs text-[var(--ink-muted)]">Paso {lessonIndex} de 8</p>
+          <BarraProgresoCurso pasoActual={lessonIndex} totalPasos={Math.max(8, totalLessons)} colorCurso={courseAccent} />
+          {estimatedLabel && (
+            <p className="text-xs text-[var(--ink-muted)]" aria-label="Duración estimada">
+              {estimatedLabel}
+            </p>
+          )}
         </div>
       )}
 
